@@ -14,6 +14,8 @@ import java.io.IOException;
 
 @RestController
 @RequiredArgsConstructor
+
+
 @RequestMapping("/inquiries")
 public class InquiryController {
 
@@ -30,6 +32,8 @@ public class InquiryController {
 
     @GetMapping("/list")
     public ResponseEntity<InquiryResponseDto> getInquiry() {
+
+
 
 
         return null;
