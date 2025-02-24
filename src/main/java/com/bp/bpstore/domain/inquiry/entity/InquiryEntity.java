@@ -3,6 +3,10 @@ package com.bp.bpstore.domain.inquiry.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.Comment;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Getter
@@ -19,13 +23,17 @@ public class InquiryEntity {
     @Comment("비플스토어 문의 ID")
     private Long id;
 
-    @Column(name = "bz_type")
+    @Column(name = "bz_type", nullable = false)
     @Comment("문의 종류 ID")
     private String inquiryCode;
 
-    @Column(name = "re")
+    @Column(name = "re", nullable = false)
     @Comment("재문의 여부")
     private String reInquiry;
+
+    @Column(name = "agentid", nullable = false)
+    @Comment("문의자 ID")
+    private String agentId;
     
     @Column(name = "b_num")
     @Comment("사업자 번호")
@@ -66,4 +74,25 @@ public class InquiryEntity {
     @Column(name = "etc")
     @Comment("기타 문의 내용")
     private String etcContent;
+
+    @Column(updatable = false, nullable = false)
+    @Comment("등록자 아이디")
+    private String createdById;
+
+    @Column
+    @Comment("수정자")
+    private String updatedBy;
+
+    @Column(nullable = false)
+    @Comment("수정자 아이디")
+    private String updatedById;
+
+    @CreationTimestamp
+    @Column(updatable = false, nullable = false)
+    @Comment("등록일")
+    private LocalDateTime createdAt;
+
+    @UpdateTimestamp
+    @Comment("수정일")
+    private LocalDateTime updatedAt;
 }

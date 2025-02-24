@@ -6,6 +6,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -38,4 +40,16 @@ public class InquiryRequestDto {
     private String corporateNum;
 
     private String etcContent;
+
+    private String createdBy;
+
+    private String createdById;
+
+    private String updatedBy;
+
+    private String updatedById;
+
+    private LocalDateTime createdAt;
+
+    private LocalDateTime updatedAt;
 }
