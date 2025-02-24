@@ -23,7 +23,8 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login").permitAll() // "/login" 경로는 인증 없이 허용
-                        .anyRequest().authenticated());
+                        .anyRequest().permitAll()); // "/login" 경로는 인증 없이 허용
+//                        .anyRequest().authenticated());
         return http.build();
     }
 

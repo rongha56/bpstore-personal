@@ -26,7 +26,6 @@ public class InquiryController {
 
         InquiryResponseDto dto = inquiryService.createInquiry(inquiryDto);
 
-
         return ResponseEntity.ok(dto);
     }
 
