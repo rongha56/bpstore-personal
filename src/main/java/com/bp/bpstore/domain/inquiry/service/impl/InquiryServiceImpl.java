@@ -10,6 +10,7 @@ import com.bp.bpstore.domain.inquiry.service.InquiryService;
 import io.micrometer.common.util.StringUtils;
 import jakarta.persistence.criteria.Root;
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.Condition;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -50,7 +51,8 @@ public class InquiryServiceImpl implements InquiryService {
 
         if(!StringUtils.isEmpty(inquiryConditionDto.getSearchAtStart()) && !StringUtils.isEmpty(inquiryConditionDto.getSearchAtEnd())) {
             spec = spec.and((root, query, builder) -> builder.between(root.get("createdAt"),
-                    ));
+                    dateUtil.getStringToLocalDateTime(inquiryConditionDto.getSearchAtStart()+" 00:00:00", "yyyy-MM-dd HH:mm:ss"),
+                    dateUtil.getStringToLocalDateTime(inquiryConditionDto.getSearchAtEnd()+" 00:00:00", "yyyy-MM-dd HH:mm:ss")));
         }
 
         return inquiryRepo.findAll(spec, pageable).map(item -> modelMapper.map(item, InquiryResponseDto.class));

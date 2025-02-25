@@ -11,8 +11,8 @@ import java.time.format.DateTimeFormatter;
 public class DateUtil {
 
     public LocalDateTime getStringToLocalDateTime(String date, String format) {
-        DateTimeFormatter formatResult = DateTimeFormatter.ofPattern(format);
-        return LocalDateTime.parse(date, formatResult);
+        DateTimeFormatter formatPattern = DateTimeFormatter.ofPattern(format);
+        return LocalDateTime.parse(date, formatPattern);
     }
 
 }
