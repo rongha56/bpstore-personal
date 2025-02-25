@@ -1,12 +1,18 @@
 package com.bp.bpstore.domain.inquiry.service.impl;
 
+import com.bp.bpstore.domain.inquiry.dto.InquiryConditionDto;
 import com.bp.bpstore.domain.inquiry.dto.InquiryRequestDto;
 import com.bp.bpstore.domain.inquiry.dto.InquiryResponseDto;
 import com.bp.bpstore.domain.inquiry.entity.InquiryEntity;
 import com.bp.bpstore.domain.inquiry.repository.InquiryRepository;
 import com.bp.bpstore.domain.inquiry.service.InquiryService;
+import io.micrometer.common.util.StringUtils;
+import jakarta.persistence.criteria.Root;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -17,6 +23,7 @@ public class InquiryServiceImpl implements InquiryService {
     private final InquiryRepository inquiryRepo;
     private final ModelMapper modelMapper;
 
+    /* 문의 등록 */
     @Override
     public InquiryResponseDto createInquiry(InquiryRequestDto inquiryDto) throws IOException {
 
@@ -24,5 +31,19 @@ public class InquiryServiceImpl implements InquiryService {
 
         return modelMapper.map(entity, InquiryResponseDto.class);
 
+    }
+
+    /* 문의 조회 */
+    @Override
+    public Page<InquiryResponseDto> getInquiry(Pageable pageable, InquiryConditionDto inquiryConditionDto) {
+        Specification<InquiryEntity> spec = (root, query, criteriaBuilder) -> null;
+
+        if(!StringUtils.isEmpty(inquiryConditionDto.getSearchUserId())) {
+            spec = spec.and(
+                    (root, query, builder) -> builder.equal(root.get("createdById"), String.valueOf(inquiryConditionDto.getSearchUserId()))
+            );
+        }
+
+        return inquiryRepo.findAll(spec, pageable).map(item -> modelMapper.map(item, InquiryResponseDto.class));
     }
 }

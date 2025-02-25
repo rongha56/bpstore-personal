@@ -1,10 +1,15 @@
 package com.bp.bpstore.domain.inquiry.controller;
 
+import com.bp.bpstore.domain.inquiry.dto.InquiryConditionDto;
 import com.bp.bpstore.domain.inquiry.dto.InquiryRequestDto;
 import com.bp.bpstore.domain.inquiry.dto.InquiryResponseDto;
 import com.bp.bpstore.domain.inquiry.service.InquiryService;
+import com.bp.bpstore.domain.user.dto.UserResponseDto;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +27,7 @@ public class InquiryController {
     private final InquiryService inquiryService;
 
     @PostMapping
-    public ResponseEntity<InquiryResponseDto> createInquiry(@Valid @RequestBody InquirgityRequestDto inquiryDto, BindingResult bindingResult) throws IOException {
+    public ResponseEntity<InquiryResponseDto> createInquiry(@Valid @RequestBody InquiryRequestDto inquiryDto, BindingResult bindingResult) throws IOException {
 
         InquiryResponseDto dto = inquiryService.createInquiry(inquiryDto);
 
@@ -30,12 +35,18 @@ public class InquiryController {
     }
 
     @GetMapping("/list")
-    public ResponseEntity<InquiryResponseDto> getInquiry(@RequestBody InquiryRequestDto inquiryDto) {
+    public ResponseEntity<InquiryResponseDto> getInquiry(@RequestBody InquiryConditionDto inquiryConditionDto) {
 
         //페이징
+        Pageable pageable = PageRequest.of(0, 999, Sort.by(Sort.Order.desc("createdAt")));
 
-        //
+        //User정보
 
+        //조건처리
+        inquiryConditionDto.setPage(pageable.getPageSize());
+
+        //검색 조건 Service에서 처리하고, 전체 리스트 불러오기
+        inquiryService.getInquiry(pageable, inquiryConditionDto);
 
 
         return null;
