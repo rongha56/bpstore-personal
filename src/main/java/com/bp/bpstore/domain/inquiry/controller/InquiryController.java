@@ -22,7 +22,7 @@ public class InquiryController {
     private final InquiryService inquiryService;
 
     @PostMapping
-    public ResponseEntity<InquiryResponseDto> createInquiry(@Valid @RequestBody InquiryRequestDto inquiryDto, BindingResult bindingResult) throws IOException {
+    public ResponseEntity<InquiryResponseDto> createInquiry(@Valid @RequestBody InquirgityRequestDto inquiryDto, BindingResult bindingResult) throws IOException {
 
         InquiryResponseDto dto = inquiryService.createInquiry(inquiryDto);
 

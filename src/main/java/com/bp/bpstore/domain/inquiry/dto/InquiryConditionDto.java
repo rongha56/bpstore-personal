@@ -1,4 +1,27 @@
 package com.bp.bpstore.domain.inquiry.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.List;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class InquiryConditionDto {
+
+    private String searchUserId;
+
+    private String searchAtStart;
+
+    private String searchAtEnd;
+
+    private String searchField;
+
+    private Integer page;
+
+    private Integer size;
+
+    private List<Long> itemIds;
 }
