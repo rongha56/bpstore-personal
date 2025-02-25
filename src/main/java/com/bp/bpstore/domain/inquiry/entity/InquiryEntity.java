@@ -30,10 +30,6 @@ public class InquiryEntity {
     @Column(name = "re", nullable = false)
     @Comment("재문의 여부")
     private String reInquiry;
-
-    @Column(name = "agentid", nullable = false)
-    @Comment("문의자 ID")
-    private String agentId;
     
     @Column(name = "b_num")
     @Comment("사업자 번호")
@@ -76,6 +72,10 @@ public class InquiryEntity {
     private String etcContent;
 
     @Column(updatable = false, nullable = false)
+    @Comment("등록자")
+    private String createdBy;
+
+    @Column(name = "agentid", updatable = false, nullable = false)
     @Comment("등록자 아이디")
     private String createdById;
 
@@ -88,11 +88,12 @@ public class InquiryEntity {
     private String updatedById;
 
     @CreationTimestamp
-    @Column(updatable = false, nullable = false)
+    @Column(name = "created_at", updatable = false, nullable = false)
     @Comment("등록일")
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
+    @Column(name = "updated_at")
     @Comment("수정일")
     private LocalDateTime updatedAt;
 }

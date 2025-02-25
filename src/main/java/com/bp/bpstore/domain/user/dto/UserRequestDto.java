@@ -13,9 +13,8 @@ public class UserRequestDto {
 
     private Long id;
 
-    private String userName;
+    private String userId;
 
     private String password;
 
-    private String role;
 }

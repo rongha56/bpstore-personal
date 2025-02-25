@@ -13,10 +13,15 @@ public class UserResponseDto {
 
     private Long id;
 
+    private String userId;
+
     private String userName;
 
     private String password;
 
-    private String role;
+    private String password2;
 
+    private String userYn;
+
+    private String role;
 }

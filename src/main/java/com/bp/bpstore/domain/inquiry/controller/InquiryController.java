@@ -30,8 +30,11 @@ public class InquiryController {
     }
 
     @GetMapping("/list")
-    public ResponseEntity<InquiryResponseDto> getInquiry() {
+    public ResponseEntity<InquiryResponseDto> getInquiry(@RequestBody InquiryRequestDto inquiryDto) {
 
+        //페이징
+
+        //
 
 
 

@@ -1,20 +1,44 @@
 package com.bp.bpstore.domain.user.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import lombok.*;
+import org.hibernate.annotations.Comment;
 
 @Entity
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "TAGENTACCOUNT")
 public class UserEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "AGENTSEQ")
     private Long id;
 
+    @Column(name = "AGENTID")
+    @Comment("회원 아이디")
+    private String userId;
+
+    @Column(name = "AGENTNAME")
+    @Comment("회원명")
     private String userName;
 
+    @Column(name = "PASSWD")
+    @Comment("비밀번호")
     private String password;
 
+    @Column(name = "PASSWD2")
+    @Comment("암호화 비밀번호")
+    private String password2;
+
+    @Column(name = "BZ_YN")
+    @Comment("비플스토어 회원 구분")
+    private String userYn;
+
+    @Column(name = "BZLEVEL")
+    @Comment("비플스토어 권한")
     private String role;
 }

@@ -17,7 +17,7 @@ public class UserDetailServiceImpl implements UserDetailService {
 
     @Override
     public UserResponseDto loadUserByUserName(UserRequestDto user) {
-        UserEntity entity = userRepository.findByUserName(user.getUserName()).orElse(null);
+        UserEntity entity = userRepository.findByUserName(user.getUserId()).orElse(null);
         return entity == null ? UserResponseDto.builder().build() : modelMapper.map(entity, UserResponseDto.class);
     }
 }
