@@ -1,5 +1,6 @@
 package com.bp.bpstore.domain.inquiry.service.impl;
 
+import com.bp.bpstore.common.util.DateUtil;
 import com.bp.bpstore.domain.inquiry.dto.InquiryConditionDto;
 import com.bp.bpstore.domain.inquiry.dto.InquiryRequestDto;
 import com.bp.bpstore.domain.inquiry.dto.InquiryResponseDto;
@@ -22,6 +23,9 @@ import java.io.IOException;
 public class InquiryServiceImpl implements InquiryService {
     private final InquiryRepository inquiryRepo;
     private final ModelMapper modelMapper;
+    private final DateUtil dateUtil;
+
+
 
     /* 문의 등록 */
     @Override
@@ -42,6 +46,11 @@ public class InquiryServiceImpl implements InquiryService {
             spec = spec.and(
                     (root, query, builder) -> builder.equal(root.get("createdById"), String.valueOf(inquiryConditionDto.getSearchUserId()))
             );
+        }
+
+        if(!StringUtils.isEmpty(inquiryConditionDto.getSearchAtStart()) && !StringUtils.isEmpty(inquiryConditionDto.getSearchAtEnd())) {
+            spec = spec.and((root, query, builder) -> builder.between(root.get("createdAt"),
+                    ));
         }
 
         return inquiryRepo.findAll(spec, pageable).map(item -> modelMapper.map(item, InquiryResponseDto.class));
