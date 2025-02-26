@@ -12,4 +12,6 @@ public interface InquiryService {
    InquiryResponseDto createInquiry(InquiryRequestDto inquiryDto) throws IOException;
 
    Page<InquiryResponseDto> getInquiry(Pageable pageable, InquiryConditionDto inquiryConditionDto);
+
+   InquiryResponseDto getInquiryByZipCode(String zipCode);
 }

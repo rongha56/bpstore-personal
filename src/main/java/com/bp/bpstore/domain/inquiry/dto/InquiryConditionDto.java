@@ -17,7 +17,7 @@ public class InquiryConditionDto {
 
     private String searchAtEnd;
 
-    private String searchField;
+    private String searchValue;
 
     private Integer page;
 

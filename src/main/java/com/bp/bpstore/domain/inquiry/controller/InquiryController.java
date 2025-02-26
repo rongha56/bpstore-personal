@@ -56,4 +56,10 @@ public class InquiryController {
         return ResponseEntity.ok(inquiries);
     }
 
+    @GetMapping("/{zipCode}")
+    public ResponseEntity<InquiryResponseDto> getInquiryByZipCode(@PathVariable String zipCode) {
+        InquiryResponseDto inquiry = inquiryService.getInquiryByZipCode(zipCode);
+        return ResponseEntity.ok(inquiry);
+    }
+
 }

@@ -57,4 +57,14 @@ public class InquiryServiceImpl implements InquiryService {
 
         return inquiryRepo.findAll(spec, pageable).map(item -> modelMapper.map(item, InquiryResponseDto.class));
     }
+
+    @Override
+    public InquiryResponseDto getInquiryByZipCode(String zipCode) {
+
+        long count = inquiryRepo.countByZipCode(zipCode);
+
+
+
+        return null;
+    }
 }
