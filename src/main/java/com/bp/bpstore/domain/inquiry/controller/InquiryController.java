@@ -7,6 +7,7 @@ import com.bp.bpstore.domain.inquiry.service.InquiryService;
 import com.bp.bpstore.domain.user.dto.UserResponseDto;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -35,21 +36,24 @@ public class InquiryController {
     }
 
     @GetMapping("/list")
-    public ResponseEntity<InquiryResponseDto> getInquiry(@RequestBody InquiryConditionDto inquiryConditionDto) {
+    public ResponseEntity<Page<InquiryResponseDto>> getInquiry(@RequestBody InquiryConditionDto inquiryConditionDto) {
 
         //페이징
-        Pageable pageable = PageRequest.of(0, 999, Sort.by(Sort.Order.desc("createdAt")));
-
+        Pageable pageable = PageRequest.of(
+                inquiryConditionDto.getPage() != null ? inquiryConditionDto.getPage() : 0,
+                inquiryConditionDto.getSize() != null ? inquiryConditionDto.getSize() : 5,
+                Sort.by(Sort.Order.desc("createdAt"))
+        );
         //User정보
 
         //조건처리
         inquiryConditionDto.setPage(pageable.getPageSize());
 
         //검색 조건 Service에서 처리하고, 전체 리스트 불러오기
-        inquiryService.getInquiry(pageable, inquiryConditionDto);
+        Page<InquiryResponseDto> inquiries = inquiryService.getInquiry(pageable, inquiryConditionDto);
 
 
-        return null;
+        return ResponseEntity.ok(inquiries);
     }
 
 }
