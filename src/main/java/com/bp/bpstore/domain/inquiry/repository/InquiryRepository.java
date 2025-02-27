@@ -13,7 +13,7 @@ public interface InquiryRepository extends JpaRepository<InquiryEntity, Long>, J
     long countByZipCode(String zipCode);
 
     /*zipCode 기준 가장 최근 문의*/
-    Optional<InquiryResponseDto> findTopByZipCodeOrderByCreatedAtDesc(String zipCode);
+    Optional<InquiryEntity> findTopByZipCodeOrderByCreatedAtDesc(String zipCode);
 
 
 }

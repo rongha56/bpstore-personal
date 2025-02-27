@@ -71,6 +71,10 @@ public class InquiryEntity {
     @Comment("기타 문의 내용")
     private String etcContent;
 
+    @Column(name = "a_1")
+    @Comment("인입 방식")
+    private char leadYn;
+
     @Column(updatable = false, nullable = false)
     @Comment("등록자")
     private String createdBy;

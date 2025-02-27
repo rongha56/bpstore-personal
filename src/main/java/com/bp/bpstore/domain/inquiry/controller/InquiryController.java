@@ -35,7 +35,7 @@ public class InquiryController {
         return ResponseEntity.ok(dto);
     }
 
-    @GetMapping("/list")
+    @PostMapping("/list")
     public ResponseEntity<Page<InquiryResponseDto>> getInquiry(@RequestBody InquiryConditionDto inquiryConditionDto) {
 
         //페이징

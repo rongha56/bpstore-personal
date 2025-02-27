@@ -61,10 +61,15 @@ public class InquiryServiceImpl implements InquiryService {
     @Override
     public InquiryResponseDto getInquiryByZipCode(String zipCode) {
 
+        /*중복 zipCode 총 개수*/
         long count = inquiryRepo.countByZipCode(zipCode);
+
+        /*가장 최근 등록한 문의 데이터 1건*/
+        InquiryResponseDto topInquiry = modelMapper.map(inquiryRepo.findTopByZipCodeOrderByCreatedAtDesc(zipCode).orElse(null), InquiryResponseDto.class);
 
 
 
         return null;
+
     }
 }

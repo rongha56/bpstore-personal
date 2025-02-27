@@ -39,6 +39,8 @@ public class InquiryResponseDto {
 
     private String etcContent;
 
+    private char leadYn;
+
     private String createdBy;
 
     private String createdById;
