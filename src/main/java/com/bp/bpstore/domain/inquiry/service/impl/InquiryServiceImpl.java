@@ -65,11 +65,13 @@ public class InquiryServiceImpl implements InquiryService {
         long count = inquiryRepo.countByZipCode(zipCode);
 
         /*가장 최근 등록한 문의 데이터 1건*/
-        InquiryResponseDto topInquiry = modelMapper.map(inquiryRepo.findTopByZipCodeOrderByCreatedAtDesc(zipCode).orElse(null), InquiryResponseDto.class);
+        InquiryResponseDto topInquiry = inquiryRepo.findTopByZipCodeOrderByCreatedAtDesc(zipCode)
+                .map(entity -> modelMapper.map(entity, InquiryResponseDto.class))
+                .orElseGet(InquiryResponseDto::new);
 
+        topInquiry.setTotalCount(count);
 
-
-        return null;
+        return topInquiry;
 
     }
 }
