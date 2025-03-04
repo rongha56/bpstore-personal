@@ -5,6 +5,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.security.Signature;
@@ -13,23 +14,27 @@ import java.util.Date;
 @Component
 @RequiredArgsConstructor
 public class JwtUtil {
-    private final String SECRET_KEY = "mysecret-key";
+    @Value("${jwt.secret}")
+    private String secretKey;
 
-    //JWT 생성
-    public String generateToken(String userName) {
+    @Value("${jwt.expiration}")
+    private long expiration;
+
+    /*JWT 생성*/
+    public String generateToken(String userId) {
         return Jwts.builder()
-                .setSubject(userName)
+                .setSubject(userId)
                 .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60)) // 1시간 후 만료
-                .signWith(Keys.hmacShaKeyFor(SECRET_KEY.getBytes()))
+                .setExpiration(new Date(System.currentTimeMillis() + expiration)) // 1시간 후 만료
+                .signWith(Keys.hmacShaKeyFor(secretKey.getBytes()), SignatureAlgorithm.HS256)
                 .compact();
     }
 
-    //JWT 검증
-    public String extractUsername(String token) {
+    /*JWT 검증*/
+    public String extractUserId(String token) {
 
         JwtParser jwtParser = Jwts.parserBuilder()
-                .setSigningKey(Keys.hmacShaKeyFor(SECRET_KEY.getBytes()))
+                .setSigningKey(Keys.hmacShaKeyFor(secretKey.getBytes()))
                 .build();
 
         Claims claims = jwtParser.parseClaimsJws(token).getBody();
@@ -43,7 +48,7 @@ public class JwtUtil {
 
     private Date extractExpiration(String token) {
         JwtParser jwtParser = Jwts.parserBuilder()
-                .setSigningKey(Keys.hmacShaKeyFor(SECRET_KEY.getBytes()))
+                .setSigningKey(Keys.hmacShaKeyFor(secretKey.getBytes()))
                 .build();
 
         Claims claims = jwtParser.parseClaimsJws(token).getBody();

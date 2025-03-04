@@ -1,5 +1,6 @@
 package com.bp.bpstore.domain.user.dto;
 
+import com.bp.bpstore.domain.user.entity.UserEntity;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -24,4 +25,5 @@ public class UserResponseDto {
     private String userYn;
 
     private String role;
+
 }

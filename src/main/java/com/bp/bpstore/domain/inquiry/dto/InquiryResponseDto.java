@@ -39,7 +39,7 @@ public class InquiryResponseDto {
 
     private String etcContent;
 
-    private char leadYn;
+    private Character leadYn;
 
     private long totalCount;
 

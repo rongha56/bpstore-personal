@@ -7,7 +7,12 @@ import com.bp.bpstore.domain.user.repository.UserRepository;
 import com.bp.bpstore.domain.user.service.UserDetailService;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
 
 @Service
 @RequiredArgsConstructor
@@ -16,8 +21,9 @@ public class UserDetailServiceImpl implements UserDetailService {
     private final ModelMapper modelMapper;
 
     @Override
-    public UserResponseDto loadUserByUserName(UserRequestDto user) {
-        UserEntity entity = userRepository.findByUserName(user.getUserId()).orElse(null);
-        return entity == null ? UserResponseDto.builder().build() : modelMapper.map(entity, UserResponseDto.class);
+    public UserDetails loadUserByUserName(String userId) throws UsernameNotFoundException {
+        UserEntity user = userRepository.findByUserId(userId)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        return new User(user.getUserId(), user.getPassword(), new ArrayList<>());
     }
 }

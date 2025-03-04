@@ -26,13 +26,15 @@ public class JwtAuthenticationFilter<HttpsServletRequest> extends OncePerRequest
     }
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+            throws ServletException, IOException {
         String token = request.getHeader("Authorization");
         if(token != null && token.startsWith("Bearer ")) {
             String jwtToken = token.substring(7); // "Bearer " 제거
-            String userName = jwtUtil.extractUsername(jwtToken);
-            if(userName != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-                UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(userName, null, new ArrayList<>());
+            String userId = jwtUtil.extractUserId(jwtToken);
+            if(userId != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+                UsernamePasswordAuthenticationToken authenticationToken =
+                        new UsernamePasswordAuthenticationToken(userId, null, new ArrayList<>());
                 SecurityContextHolder.getContext().setAuthentication(authenticationToken);
             }
         }

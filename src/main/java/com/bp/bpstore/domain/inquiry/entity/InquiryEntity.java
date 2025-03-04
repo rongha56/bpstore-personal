@@ -73,7 +73,7 @@ public class InquiryEntity {
 
     @Column(name = "a_1")
     @Comment("인입 방식")
-    private char leadYn;
+    private Character leadYn;
 
     @Column(updatable = false, nullable = false)
     @Comment("등록자")
@@ -100,4 +100,56 @@ public class InquiryEntity {
     @Column(name = "updated_at")
     @Comment("수정일")
     private LocalDateTime updatedAt;
+
+    @Column(name = "a_agentid")
+    @Comment("답변자")
+    private String adminId;
+
+    @Column(name = "a_avail_f_yn")
+    @Comment("현장실사")
+    private String sceneYn;
+
+    @Column(name = "a_2")
+    @Comment("건물독점")
+    private String building;
+
+    @Column(name = "a_3")
+    @Comment("RN유무")
+    private String rnYn;
+
+    @Column(name = "a_4")
+    @Comment("인입시 한전/타사전주")
+    private String electric;
+
+    @Column(name = "a_5")
+    @Comment("건물내 가입자")
+    private String inhouse;
+
+    @Column(name = "a_etc")
+    @Comment("비고")
+    private String answerEtc;
+
+    @Column(name = "a_use_yn")
+    @Comment("사전조회")
+    private String useYn;
+
+    @Column(name = "a_arpu")
+    @Comment("ARPU")
+    private String arpu;
+
+    @Column(name = "a_sme")
+    @Comment("SME(회선수)")
+    private String smeLines;
+
+    @Column(name = "a_phone")
+    @Comment("전화(회선수)")
+    private String phoneLines;
+
+    @Column(name = "discd")
+    @Comment("LG사용여부")
+    private String lgYn;
+
+    @Column(name = "answer_yn")
+    @Comment("답변여부")
+    private String answerYn;
 }

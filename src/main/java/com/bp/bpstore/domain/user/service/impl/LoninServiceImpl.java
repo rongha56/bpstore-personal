@@ -10,28 +10,29 @@ import com.bp.bpstore.domain.user.service.UserDetailService;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import java.util.Optional;
 
+/*비밀번호 검증 & JWT 발급*/
 @Service
 @RequiredArgsConstructor
 public class LoninServiceImpl implements LoginService {
-    private final UserDetailService userDetailService;
     private final UserRepository userRepository;
-
-    @Autowired
+    private final PasswordEncoder passwordEncoder;
     private JwtUtil jwtUtil;
 
+
     public String authenticate(UserRequestDto userRequestDto) {
+        UserEntity user = userRepository.findByUserId(userRequestDto.getUserId()).orElseThrow(() -> new UsernameNotFoundException("User not found"));
 
-        //유저 정보 조회
-        UserResponseDto user = userDetailService.loadUserByUserName(userRequestDto);
+        if(!passwordEncoder.matches(userRequestDto.getPassword
 
-        if(user.getUserName() != null && user.getPassword().equals(userRequestDto.getPassword())) {
-            return jwtUtil.generateToken(user.getUserName());
+                (), user.getUserId())) {
+            throw new BadCredentialsException("Invalid password");
         }
-
-        throw new RuntimeException("Invalid username or password");
+        return jwtUtil.generateToken(user.getUserId());
     }
 }
