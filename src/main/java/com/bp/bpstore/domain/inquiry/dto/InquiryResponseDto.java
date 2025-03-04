@@ -54,4 +54,30 @@ public class InquiryResponseDto {
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
+
+    private String adminId;
+
+    private String sceneYn;
+
+    private String building;
+
+    private String rnYn;
+
+    private String electric;
+
+    private String inhouse;
+
+    private String answerEtc;
+
+    private String useYn;
+
+    private String arpu;
+
+    private String smeLines;
+
+    private String phoneLines;
+
+    private String lgYn;
+
+    private String answerYn;
 }

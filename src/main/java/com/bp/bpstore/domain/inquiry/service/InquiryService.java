@@ -15,3 +15,4 @@ public interface InquiryService {
 
    InquiryResponseDto getInquiryByZipCode(String zipCode);
 }
+
