@@ -67,13 +67,13 @@ public class InquiryEntity {
     @Comment("법인번호")
     private String corporateNum;
 
-    @Column(name = "etc")
+    @Column(name = "etc", columnDefinition = "TEXT")
     @Comment("기타 문의 내용")
     private String etcContent;
 
     @Column(name = "a_1")
     @Comment("인입 방식")
-    private Character leadYn;
+    private String leadYn;
 
     @Column(updatable = false, nullable = false)
     @Comment("등록자")
@@ -125,7 +125,7 @@ public class InquiryEntity {
     @Comment("건물내 가입자")
     private String inhouse;
 
-    @Column(name = "a_etc")
+    @Column(name = "a_etc", columnDefinition = "TEXT")
     @Comment("비고")
     private String answerEtc;
 

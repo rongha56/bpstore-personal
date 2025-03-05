@@ -1,4 +1,5 @@
 package com.bp.bpstore.common.util;
+import com.bp.bpstore.config.JwtConfig;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtParser;
 import io.jsonwebtoken.Jwts;
@@ -14,45 +15,37 @@ import java.util.Date;
 @Component
 @RequiredArgsConstructor
 public class JwtUtil {
-    @Value("${jwt.secret}")
-    private String secretKey;
 
-    @Value("${jwt.expiration}")
-    private long expiration;
+    private final JwtConfig jwtConfig;
 
-    /*JWT 생성*/
+    /* JWT 생성 */
     public String generateToken(String userId) {
         return Jwts.builder()
                 .setSubject(userId)
                 .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + expiration)) // 1시간 후 만료
-                .signWith(Keys.hmacShaKeyFor(secretKey.getBytes()), SignatureAlgorithm.HS256)
+                .setExpiration(new Date(System.currentTimeMillis() + jwtConfig.getExpiration())) // 1시간 후 만료
+                .signWith(Keys.hmacShaKeyFor(jwtConfig.getSecret().getBytes()), SignatureAlgorithm.HS256)
                 .compact();
     }
 
-    /*JWT 검증*/
+    /* JWT 검증 및 Claims 추출 */
+    private Claims extractClaims(String token) {
+        JwtParser jwtParser = Jwts.parserBuilder()
+                .setSigningKey(Keys.hmacShaKeyFor(jwtConfig.getSecret().getBytes()))
+                .build();
+
+        return jwtParser.parseClaimsJws(token).getBody();
+    }
+
+    /* JWT에서 사용자 ID 추출 */
     public String extractUserId(String token) {
-
-        JwtParser jwtParser = Jwts.parserBuilder()
-                .setSigningKey(Keys.hmacShaKeyFor(secretKey.getBytes()))
-                .build();
-
-        Claims claims = jwtParser.parseClaimsJws(token).getBody();
-        return claims.getSubject();
+        return extractClaims(token).getSubject();
     }
 
-
+    /* JWT 만료 여부 확인 */
     public boolean isTokenExpired(String token) {
-        return extractExpiration(token).before(new Date());
+        return extractClaims(token).getExpiration().before(new Date());
     }
 
-    private Date extractExpiration(String token) {
-        JwtParser jwtParser = Jwts.parserBuilder()
-                .setSigningKey(Keys.hmacShaKeyFor(secretKey.getBytes()))
-                .build();
-
-        Claims claims = jwtParser.parseClaimsJws(token).getBody();
-        return claims.getExpiration();
-    }
 
 }

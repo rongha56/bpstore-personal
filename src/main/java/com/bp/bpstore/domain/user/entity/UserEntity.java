@@ -30,9 +30,9 @@ public class UserEntity {
     @Comment("비밀번호")
     private String password;
 
-    @Column(name = "PASSWD2")
+    @Column(name = "PASSWD2", columnDefinition = "BLOB")
     @Comment("암호화 비밀번호")
-    private String password2;
+    private byte[] password2;
 
     @Column(name = "BZ_YN")
     @Comment("비플스토어 회원 구분")

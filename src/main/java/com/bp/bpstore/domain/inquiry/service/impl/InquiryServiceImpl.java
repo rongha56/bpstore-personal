@@ -42,13 +42,13 @@ public class InquiryServiceImpl implements InquiryService {
     @Override
     public Page<InquiryResponseDto> getInquiry(Pageable pageable, InquiryConditionDto inquiryConditionDto) {
         Specification<InquiryEntity> spec = (root, query, criteriaBuilder) -> null;
-
+        //본인 문의 글 확인
         if(!StringUtils.isEmpty(inquiryConditionDto.getSearchUserId())) {
             spec = spec.and(
                     (root, query, builder) -> builder.equal(root.get("createdById"), String.valueOf(inquiryConditionDto.getSearchUserId()))
             );
         }
-
+        //등록일
         if(!StringUtils.isEmpty(inquiryConditionDto.getSearchAtStart()) && !StringUtils.isEmpty(inquiryConditionDto.getSearchAtEnd())) {
             spec = spec.and((root, query, builder) -> builder.between(root.get("createdAt"),
                     dateUtil.getStringToLocalDateTime(inquiryConditionDto.getSearchAtStart()+" 00:00:00", "yyyy-MM-dd HH:mm:ss"),
@@ -64,8 +64,8 @@ public class InquiryServiceImpl implements InquiryService {
         /*중복 zipCode 총 개수*/
         long count = inquiryRepo.countByZipCode(zipCode);
 
-        /*가장 최근 등록한 문의 데이터 1건*/
-        InquiryResponseDto topInquiry = inquiryRepo.findTopByZipCodeOrderByCreatedAtDesc(zipCode)
+        /*가장 최근 등록한 문의 데이터  1건*/
+        InquiryResponseDto topInquiry = inquiryRepo.findAllByZipCodeOrderByCreatedAtDesc(zipCode)
                 .map(entity -> modelMapper.map(entity, InquiryResponseDto.class))
                 .orElseGet(InquiryResponseDto::new);
 
