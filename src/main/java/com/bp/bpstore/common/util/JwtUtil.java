@@ -7,6 +7,7 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import java.security.Signature;
@@ -47,5 +48,10 @@ public class JwtUtil {
         return extractClaims(token).getExpiration().before(new Date());
     }
 
+    /* JWT 유효성 검사 */
+    public boolean validationToken(String token, UserDetails userDetails) {
+        String userId = extractUserId(token);
+        return (userId.equals(userDetails.getUsername()) && !isTokenExpired(token));
+    }
 
 }
