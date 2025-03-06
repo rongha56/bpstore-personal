@@ -22,15 +22,13 @@ import java.util.Optional;
 public class LoninServiceImpl implements LoginService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private JwtUtil jwtUtil;
+    private final JwtUtil jwtUtil;
 
 
     public String authenticate(UserRequestDto userRequestDto) {
         UserEntity user = userRepository.findByUserId(userRequestDto.getUserId()).orElseThrow(() -> new UsernameNotFoundException("User not found"));
 
-        if(!passwordEncoder.matches(userRequestDto.getPassword
-
-                (), user.getUserId())) {
+        if(!passwordEncoder.matches(user.getPassword(), passwordEncoder.encode(userRequestDto.getPassword()))) {
             throw new BadCredentialsException("Invalid password");
         }
         return jwtUtil.generateToken(user.getUserId());

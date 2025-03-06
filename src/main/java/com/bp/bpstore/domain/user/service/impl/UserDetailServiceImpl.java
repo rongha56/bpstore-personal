@@ -21,7 +21,7 @@ public class UserDetailServiceImpl implements UserDetailService {
     private final ModelMapper modelMapper;
 
     @Override
-    public UserDetails loadUserByUserName(String userId) throws UsernameNotFoundException {
+    public UserDetails loadUserByUsername(String userId) throws UsernameNotFoundException {
         UserEntity user = userRepository.findByUserId(userId)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
         return new User(user.getUserId(), user.getPassword(), new ArrayList<>());
