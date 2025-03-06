@@ -5,6 +5,7 @@ import com.bp.bpstore.domain.inquiry.entity.InquiryEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface InquiryRepository extends JpaRepository<InquiryEntity, Long>, JpaSpecificationExecutor<InquiryEntity> {
@@ -13,6 +14,6 @@ public interface InquiryRepository extends JpaRepository<InquiryEntity, Long>, J
     long countByZipCode(String zipCode);
 
     /*zipCode 기준 가장 최근 문의*/
-    Optional<InquiryEntity> findAllByZipCodeOrderByCreatedAtDesc(String zipCode);
+    List<InquiryEntity> findAllByZipCodeOrderByCreatedAtDesc(String zipCode);
 
 }

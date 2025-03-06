@@ -41,8 +41,6 @@ public class InquiryResponseDto {
 
     private String leadYn;
 
-    private long totalCount;
-
     private String createdBy;
 
     private String createdById;

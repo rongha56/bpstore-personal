@@ -2,6 +2,7 @@ package com.bp.bpstore.domain.inquiry.service.impl;
 
 import com.bp.bpstore.common.util.DateUtil;
 import com.bp.bpstore.domain.inquiry.dto.InquiryConditionDto;
+import com.bp.bpstore.domain.inquiry.dto.InquiryListResponseDto;
 import com.bp.bpstore.domain.inquiry.dto.InquiryRequestDto;
 import com.bp.bpstore.domain.inquiry.dto.InquiryResponseDto;
 import com.bp.bpstore.domain.inquiry.entity.InquiryEntity;
@@ -18,6 +19,8 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -25,8 +28,6 @@ public class InquiryServiceImpl implements InquiryService {
     private final InquiryRepository inquiryRepo;
     private final ModelMapper modelMapper;
     private final DateUtil dateUtil;
-
-
 
     /* 문의 등록 */
     @Override
@@ -59,19 +60,16 @@ public class InquiryServiceImpl implements InquiryService {
     }
 
     @Override
-    public InquiryResponseDto getInquiryByZipCode(String zipCode) {
-
-        /*중복 zipCode 총 개수*/
-        long count = inquiryRepo.countByZipCode(zipCode);
-
-        /*가장 최근 등록한 문의 데이터  1건*/
-        InquiryResponseDto topInquiry = inquiryRepo.findAllByZipCodeOrderByCreatedAtDesc(zipCode)
+    public InquiryListResponseDto getInquiryByZipCode(String zipCode) {
+        /* zipCode로 모든 데이터 가져오기 */
+        List<InquiryResponseDto> inquiries = inquiryRepo.findAllByZipCodeOrderByCreatedAtDesc(zipCode)
+                .stream()
                 .map(entity -> modelMapper.map(entity, InquiryResponseDto.class))
-                .orElseGet(InquiryResponseDto::new);
+                .collect(Collectors.toList());
 
-        topInquiry.setTotalCount(count);
+        long totalCount = inquiryRepo.countByZipCode(zipCode);
 
-        return topInquiry;
+        return new InquiryListResponseDto(inquiries, totalCount);
 
     }
 }

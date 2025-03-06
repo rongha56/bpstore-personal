@@ -1,6 +1,7 @@
 package com.bp.bpstore.domain.inquiry.controller;
 
 import com.bp.bpstore.domain.inquiry.dto.InquiryConditionDto;
+import com.bp.bpstore.domain.inquiry.dto.InquiryListResponseDto;
 import com.bp.bpstore.domain.inquiry.dto.InquiryRequestDto;
 import com.bp.bpstore.domain.inquiry.dto.InquiryResponseDto;
 import com.bp.bpstore.domain.inquiry.service.InquiryService;
@@ -57,9 +58,9 @@ public class InquiryController {
     }
 
     @GetMapping("/{zipCode}")
-    public ResponseEntity<InquiryResponseDto> getInquiryByZipCode(@PathVariable String zipCode) {
-        InquiryResponseDto inquiry = inquiryService.getInquiryByZipCode(zipCode);
-        return ResponseEntity.ok(inquiry);
+    public ResponseEntity<InquiryListResponseDto> getInquiryByZipCode(@PathVariable String zipCode) {
+        InquiryListResponseDto response = inquiryService.getInquiryByZipCode(zipCode);
+        return ResponseEntity.ok(response);
     }
 
 }

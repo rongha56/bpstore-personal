@@ -29,7 +29,7 @@ public class SecurityConfig {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login").permitAll() // "/login" 경로는 인증 없이 허용
+                        .requestMatchers("/login", "/inquiries").permitAll() // "/login" 경로는 인증 없이 허용
                         .anyRequest().authenticated()) // "/login" 경로는 인증 없이 허용
                 .addFilterBefore(new JwtAuthenticationFilter(jwtUtil, userDetailService), UsernamePasswordAuthenticationFilter.class)
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
