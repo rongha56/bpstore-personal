@@ -1,4 +1,4 @@
-package com.bp.bpstore.domain.inquiry.dto;
+package com.bp.bpstore.domain.inquiry.dto.Inquiry;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;

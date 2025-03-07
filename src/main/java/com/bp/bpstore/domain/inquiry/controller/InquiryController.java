@@ -1,11 +1,11 @@
 package com.bp.bpstore.domain.inquiry.controller;
 
-import com.bp.bpstore.domain.inquiry.dto.InquiryConditionDto;
-import com.bp.bpstore.domain.inquiry.dto.InquiryListResponseDto;
-import com.bp.bpstore.domain.inquiry.dto.InquiryRequestDto;
-import com.bp.bpstore.domain.inquiry.dto.InquiryResponseDto;
+import com.bp.bpstore.domain.inquiry.dto.Inquiry.InquiryConditionDto;
+import com.bp.bpstore.domain.inquiry.dto.Inquiry.InquiryListResponseDto;
+import com.bp.bpstore.domain.inquiry.dto.Inquiry.InquiryRequestDto;
+import com.bp.bpstore.domain.inquiry.dto.Inquiry.InquiryResponseDto;
 import com.bp.bpstore.domain.inquiry.service.InquiryService;
-import com.bp.bpstore.domain.user.dto.UserResponseDto;
+import jakarta.mail.MessagingException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -13,6 +13,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
+import org.springframework.mail.MailException;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,7 +30,7 @@ public class InquiryController {
     private final InquiryService inquiryService;
 
     @PostMapping
-    public ResponseEntity<InquiryResponseDto> createInquiry(@Valid @RequestBody InquiryRequestDto inquiryDto, BindingResult bindingResult) throws IOException {
+    public ResponseEntity<InquiryResponseDto> createInquiry(@Valid @RequestBody InquiryRequestDto inquiryDto, BindingResult bindingResult) throws IOException, MessagingException {
 
         InquiryResponseDto dto = inquiryService.createInquiry(inquiryDto);
 
@@ -46,9 +47,6 @@ public class InquiryController {
                 Sort.by(Sort.Order.desc("createdAt"))
         );
         //User정보
-
-        //조건처리
-        inquiryConditionDto.setPage(pageable.getPageSize());
 
         //검색 조건 Service에서 처리하고, 전체 리스트 불러오기
         Page<InquiryResponseDto> inquiries = inquiryService.getInquiry(pageable, inquiryConditionDto);

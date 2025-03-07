@@ -1,4 +1,4 @@
-package com.bp.bpstore.domain.inquiry.dto;
+package com.bp.bpstore.domain.inquiry.dto.Inquiry;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -16,7 +16,7 @@ public class InquiryResponseDto {
 
     private Long id;
 
-    private char inquiryCode;
+    private String inquiryCode;
 
     private String businessNum;
 
