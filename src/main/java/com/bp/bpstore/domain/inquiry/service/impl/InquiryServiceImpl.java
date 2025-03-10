@@ -39,7 +39,7 @@ public class InquiryServiceImpl implements InquiryService {
 
         InquiryResponseDto responseDto = modelMapper.map(entity, InquiryResponseDto.class);
 
-        sendAdminNotification(responseDto);
+        sendAdminNotification(responseDto, "fggggfgdfg@naver.com");
 
         return responseDto;
     }
@@ -79,14 +79,14 @@ public class InquiryServiceImpl implements InquiryService {
     }
 
     /* Email 관련 로직 */
-    private void sendAdminNotification(InquiryResponseDto inquiry) throws MessagingException {
-        String adminEmail = "rongha56@gmail.com";
+    private void sendAdminNotification(InquiryResponseDto inquiry, String dynamicFrom) throws MessagingException {
 
-        if (adminEmail == null || adminEmail.isEmpty()) {
+        if (dynamicFrom == null || dynamicFrom.isEmpty()) {
             throw new IllegalArgumentException("수신자 이메일이 설정되지 않았습니다.");
         }
         EmailRequestDto emailRequestDto = EmailRequestDto.builder()
-                .to(adminEmail)
+                .from(dynamicFrom)
+                .subject("비플 스토어 문의 답변 알림")
                 .fileName("adminFormEmail")
                 .build();
 

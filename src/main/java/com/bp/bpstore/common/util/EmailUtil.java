@@ -20,9 +20,6 @@ public class EmailUtil {
     private final JavaMailSender javaMailSender;
     private final TemplateEngine templateEngine;
 
-    @Value("${mail.from}")
-    private String from;
-
     @Value("${mail.to}")
     private String to;
 
@@ -33,17 +30,19 @@ public class EmailUtil {
 
         String content = setContext(emailRequestDto.getFileName());
 
-        // 수신자 설정
-        if (emailRequestDto.getTo() == null || emailRequestDto.getTo().isEmpty()) {
-            throw new IllegalArgumentException("수신자 이메일이 설정되지 않았습니다.");
-        }
-        mimeMessageHelper.setTo(emailRequestDto.getTo());
+        log.info("📩 이메일 전송 대상 (to): {}", this.to);
+        log.info("📤 이메일 발신자 (from): {}", emailRequestDto.getFrom());
 
-        // 발신자 설정
-        if (from == null || from.isEmpty()) {
+        // 수신자 설정 (고정값 사용)
+        mimeMessageHelper.setTo(this.to);
+
+        // 발신자 설정 (Dto에서 받아온 값 사용)
+        if (emailRequestDto.getFrom() == null || emailRequestDto.getFrom().isEmpty()) {
             throw new IllegalArgumentException("발신자 이메일이 설정되지 않았습니다.");
         }
-        mimeMessageHelper.setFrom(from);
+        mimeMessageHelper.setFrom(emailRequestDto.getFrom());
+
+        mimeMessageHelper.setSubject(emailRequestDto.getSubject());
 
         mimeMessageHelper.setText(content, true);
 
