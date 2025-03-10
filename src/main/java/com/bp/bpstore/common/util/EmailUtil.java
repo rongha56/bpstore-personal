@@ -33,6 +33,18 @@ public class EmailUtil {
 
         String content = setContext(emailRequestDto.getFileName());
 
+        // 수신자 설정
+        if (emailRequestDto.getTo() == null || emailRequestDto.getTo().isEmpty()) {
+            throw new IllegalArgumentException("수신자 이메일이 설정되지 않았습니다.");
+        }
+        mimeMessageHelper.setTo(emailRequestDto.getTo());
+
+        // 발신자 설정
+        if (from == null || from.isEmpty()) {
+            throw new IllegalArgumentException("발신자 이메일이 설정되지 않았습니다.");
+        }
+        mimeMessageHelper.setFrom(from);
+
         mimeMessageHelper.setText(content, true);
 
         // 메일 전송
@@ -42,6 +54,6 @@ public class EmailUtil {
     // 📌 Thymeleaf 템플릿 적용 메서드
     private String setContext(String fileName) {
         Context context = new Context();
-        return templateEngine.process(fileName, context);
+        return templateEngine.process(fileName.replace(".html", ""), context);
     }
 }
