@@ -23,6 +23,9 @@ public class EmailUtil {
     @Value("${mail.to}")
     private String to;
 
+    @Value("${spring.mail.username}")
+    private String from;
+
     @Async
     public void sendEmail(EmailRequestDto emailRequestDto) throws MessagingException {
         MimeMessage mimeMessage = javaMailSender.createMimeMessage();
@@ -31,16 +34,13 @@ public class EmailUtil {
         String content = setContext(emailRequestDto.getFileName());
 
         log.info("📩 이메일 전송 대상 (to): {}", this.to);
-        log.info("📤 이메일 발신자 (from): {}", emailRequestDto.getFrom());
+        log.info("📤 이메일 발신자 (from): {}", this.from);
 
-        // 수신자 설정 (고정값 사용)
+        // 수신자 설정
         mimeMessageHelper.setTo(this.to);
 
-        // 발신자 설정 (Dto에서 받아온 값 사용)
-        if (emailRequestDto.getFrom() == null || emailRequestDto.getFrom().isEmpty()) {
-            throw new IllegalArgumentException("발신자 이메일이 설정되지 않았습니다.");
-        }
-        mimeMessageHelper.setFrom(emailRequestDto.getFrom());
+        // 발신자 설정
+        mimeMessageHelper.setFrom(this.from);
 
         mimeMessageHelper.setSubject(emailRequestDto.getSubject());
 

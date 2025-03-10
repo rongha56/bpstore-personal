@@ -39,7 +39,7 @@ public class InquiryServiceImpl implements InquiryService {
 
         InquiryResponseDto responseDto = modelMapper.map(entity, InquiryResponseDto.class);
 
-        sendAdminNotification(responseDto, "fggggfgdfg@naver.com");
+        sendAdminNotification(responseDto);
 
         return responseDto;
     }
@@ -61,6 +61,12 @@ public class InquiryServiceImpl implements InquiryService {
                     dateUtil.getStringToLocalDateTime(inquiryConditionDto.getSearchAtEnd()+" 23:59:59", "yyyy-MM-dd HH:mm:ss")));
         }
 
+        //검색어
+
+        //문의유형
+
+        //문의상태
+
         return inquiryRepo.findAll(spec, pageable).map(item -> modelMapper.map(item, InquiryResponseDto.class));
     }
 
@@ -79,14 +85,10 @@ public class InquiryServiceImpl implements InquiryService {
     }
 
     /* Email 관련 로직 */
-    private void sendAdminNotification(InquiryResponseDto inquiry, String dynamicFrom) throws MessagingException {
+    private void sendAdminNotification(InquiryResponseDto inquiry) throws MessagingException {
 
-        if (dynamicFrom == null || dynamicFrom.isEmpty()) {
-            throw new IllegalArgumentException("수신자 이메일이 설정되지 않았습니다.");
-        }
         EmailRequestDto emailRequestDto = EmailRequestDto.builder()
-                .from(dynamicFrom)
-                .subject("비플 스토어 문의 답변 알림")
+                .subject("비플 스토어 문의 답변 요청")
                 .fileName("adminFormEmail")
                 .build();
 
