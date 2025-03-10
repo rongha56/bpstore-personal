@@ -2,10 +2,7 @@ package com.bp.bpstore.domain.inquiry.service.impl;
 
 import com.bp.bpstore.common.util.DateUtil;
 import com.bp.bpstore.common.util.EmailUtil;
-import com.bp.bpstore.domain.inquiry.dto.Inquiry.InquiryConditionDto;
-import com.bp.bpstore.domain.inquiry.dto.Inquiry.InquiryListResponseDto;
-import com.bp.bpstore.domain.inquiry.dto.Inquiry.InquiryRequestDto;
-import com.bp.bpstore.domain.inquiry.dto.Inquiry.InquiryResponseDto;
+import com.bp.bpstore.domain.inquiry.dto.Inquiry.*;
 import com.bp.bpstore.domain.inquiry.dto.email.EmailRequestDto;
 import com.bp.bpstore.domain.inquiry.entity.InquiryEntity;
 import com.bp.bpstore.domain.inquiry.repository.InquiryRepository;
@@ -21,9 +18,8 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
-import java.util.HashMap;
+import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -86,6 +82,9 @@ public class InquiryServiceImpl implements InquiryService {
     private void sendAdminNotification(InquiryResponseDto inquiry) throws MessagingException {
         String adminEmail = "rongha56@gmail.com";
 
+        if (adminEmail == null || adminEmail.isEmpty()) {
+            throw new IllegalArgumentException("수신자 이메일이 설정되지 않았습니다.");
+        }
         EmailRequestDto emailRequestDto = EmailRequestDto.builder()
                 .to(adminEmail)
                 .fileName("adminFormEmail")
@@ -93,4 +92,65 @@ public class InquiryServiceImpl implements InquiryService {
 
         emailUtil.sendEmail(emailRequestDto);
     }
+
+    // 관리자 //
+
+    /* 문의 등록 및 수정 */
+    @Transactional
+    @Override
+    public void saveInquiry(AdminInquiryRequestDto dto) {
+        InquiryEntity inquiry = inquiryRepo.findById(dto.getId())
+                .orElseThrow(() -> new IllegalArgumentException("해당 ID의 문의가 존재하지 않습니다."));
+
+        if("N".equals(inquiry.getAnswerYn()) || dto.getAnswerYn() == null) {
+            //답변 없으면 create
+            inquiry.setAdminId(dto.getAdminId());
+            inquiry.setSceneYn(dto.getSceneYn());
+            inquiry.setLeadYn(dto.getLeadYn());
+            inquiry.setBuilding(dto.getBuilding());
+            inquiry.setRnYn(dto.getRnYn());
+            inquiry.setElectric(dto.getElectric());
+            inquiry.setInHouse(dto.getInHouse());
+            inquiry.setAnswerEtc(dto.getAnswerEtc());
+            inquiry.setUseYn(dto.getUseYn());
+            inquiry.setArpu(dto.getArpu());
+            inquiry.setSmeLines(dto.getSmeLines());
+            inquiry.setPhoneLines(dto.getPhoneLines());
+            inquiry.setLgYn(dto.getLgYn());
+            inquiry.setAnswerYn("Y"); // 답변 완료
+            //inquiry.setUpdatedBy("admin"); // TODO: 현재 로그인한 사용자 ID 적용 필요
+            //inquiry.setUpdatedById("admin_id");
+            inquiry.setUpdatedAt(LocalDateTime.now());
+        } else {
+            //답변 있으면 update
+            inquiry.setSceneYn(dto.getSceneYn());
+            inquiry.setLeadYn(dto.getLeadYn());
+            inquiry.setBuilding(dto.getBuilding());
+            inquiry.setRnYn(dto.getRnYn());
+            inquiry.setElectric(dto.getElectric());
+            inquiry.setInHouse(dto.getInHouse());
+            inquiry.setAnswerEtc(dto.getAnswerEtc());
+            inquiry.setUseYn(dto.getUseYn());
+            inquiry.setArpu(dto.getArpu());
+            inquiry.setSmeLines(dto.getSmeLines());
+            inquiry.setPhoneLines(dto.getPhoneLines());
+            inquiry.setLgYn(dto.getLgYn());
+            //inquiry.setUpdatedBy("admin"); // TODO: 현재 로그인한 사용자 ID 적용 필요
+            //inquiry.setUpdatedById("admin_id");
+            inquiry.setUpdatedAt(LocalDateTime.now());
+        }
+
+        inquiryRepo.save(inquiry);
+
+    }
+
+
+
+
+
+
+
+
+
+
 }

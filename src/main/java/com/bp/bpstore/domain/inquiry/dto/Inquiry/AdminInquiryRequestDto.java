@@ -25,9 +25,11 @@ public class AdminInquiryRequestDto {
 
     private String building;
 
+    private String rnYn;
+
     private String electric;
 
-    private String inhouse;
+    private String inHouse;
 
     private String answerEtc;
 

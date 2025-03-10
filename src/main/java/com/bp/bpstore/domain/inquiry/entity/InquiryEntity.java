@@ -123,7 +123,7 @@ public class InquiryEntity {
 
     @Column(name = "a_5")
     @Comment("건물내 가입자")
-    private String inhouse;
+    private String inHouse;
 
     @Column(name = "a_etc", columnDefinition = "TEXT")
     @Comment("비고")
