@@ -9,6 +9,7 @@ import com.bp.bpstore.domain.inquiry.repository.InquiryRepository;
 import com.bp.bpstore.domain.inquiry.service.InquiryService;
 import io.micrometer.common.util.StringUtils;
 import jakarta.mail.MessagingException;
+import jakarta.persistence.criteria.Root;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
@@ -62,10 +63,33 @@ public class InquiryServiceImpl implements InquiryService {
         }
 
         //검색어
-
+        if(!StringUtils.isEmpty(inquiryConditionDto.getSearchValue())) {
+            String searchValue = "%" + inquiryConditionDto.getSearchValue() + "%";
+            spec = spec.and((root, query, builder) ->
+                    builder.or(
+                            builder.like(root.get("businessNum"), searchValue),
+                            builder.like(root.get("customerName"), searchValue),
+                            builder.like(root.get("billingNum"), searchValue),
+                            builder.like(root.get("telNum"), searchValue),
+                            builder.like(root.get("addrCode"), searchValue),
+                            builder.like(root.get("addrCode2"), searchValue),
+                            builder.like(root.get("addrCode3"), searchValue),
+                            builder.like(root.get("corporateNum"), searchValue),
+                            builder.like(root.get("etcContent"), searchValue),
+                            builder.like(root.get("createdBy"), searchValue),
+                            builder.like(root.get("answerEtc"), searchValue)
+                    ));
+        }
         //문의유형
-
+        if(!StringUtils.isEmpty(inquiryConditionDto.getSearchType())) {
+            spec = spec.and((root, query, builder)
+                    -> builder.equal(root.get("inquiryCode"), inquiryConditionDto.getSearchType()));
+        }
         //문의상태
+        if(!StringUtils.isEmpty(inquiryConditionDto.getSearchStatus())) {
+            spec = spec.and((root, query, builder)
+                    -> builder.equal(root.get("answerYn"), inquiryConditionDto.getSearchStatus()));
+        }
 
         return inquiryRepo.findAll(spec, pageable).map(item -> modelMapper.map(item, InquiryResponseDto.class));
     }

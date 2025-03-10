@@ -19,6 +19,10 @@ public class InquiryConditionDto {
 
     private String searchValue;
 
+    private String searchType;
+
+    private String searchStatus;
+
     private Integer page;
 
     private Integer size;
