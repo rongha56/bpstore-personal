@@ -57,10 +57,13 @@ public class AdminInquiryController {
         return ResponseEntity.ok("문의 답변이 정상적으로 완료되었습니다.");
     }
 
-    /* [기타접수] 문의 등록 및 수정 */
+    /* [기타접수] 카테고리 등록 및 수정 */
     @PostMapping("/etc/save")
-    public ResponseEntity<String> saveEtcInquiry() {
-        return null;
+    public ResponseEntity<String> saveEtcInquiry(@RequestBody AdminEtcInquiryRequestDto adminEtcInquiryRequestDto) {
+
+        inquiryService.saveEtcInquiry(adminEtcInquiryRequestDto);
+
+        return ResponseEntity.ok("문의 답변이 정상적으로 완료되었습니다.");
     }
 
 }

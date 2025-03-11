@@ -28,7 +28,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class InquiryServiceImpl implements InquiryService {
     private final InquiryRepository inquiryRepo;
-    private final EtcInquiryRepository etcInquiryRepository;
+    private final EtcInquiryRepository etcInquiryRepo;
     private final ModelMapper modelMapper;
     private final DateUtil dateUtil;
     private final EmailUtil emailUtil;
@@ -100,7 +100,7 @@ public class InquiryServiceImpl implements InquiryService {
     @Override
     public Page<AdminEtcInquiryResponseDto> getEtcInquiry(Pageable pageable, InquiryConditionDto inquiryConditionDto) {
         Specification<EtcInquiryEntity> spec = (root, query, criteriaBuilder) -> null;
-        return etcInquiryRepository.findAll(spec, pageable).map(item -> modelMapper.map(item, AdminEtcInquiryResponseDto.class));
+        return etcInquiryRepo.findAll(spec, pageable).map(item -> modelMapper.map(item, AdminEtcInquiryResponseDto.class));
     }
     
 
@@ -131,7 +131,7 @@ public class InquiryServiceImpl implements InquiryService {
 
     // 관리자 //
 
-    /* 문의 등록 및 수정 */
+    /* 문의 답변 등록 및 수정 */
     @Transactional
     @Override
     public void saveInquiry(AdminInquiryRequestDto dto) {
@@ -180,6 +180,26 @@ public class InquiryServiceImpl implements InquiryService {
 
     }
 
+    /* 기타접수 답변 등록 및 수정 */
+    @Transactional
+    @Override
+    public void saveEtcInquiry(AdminEtcInquiryRequestDto dto) {
+
+        EtcInquiryEntity etcInquiry= etcInquiryRepo.findById(dto.getId())
+                .orElseThrow(() -> new IllegalArgumentException("해당 ID의 문의가 존재하지 않습니다."));
+
+        // DISCD 값을 1로 업데이트 (변경 감지 자동 반영)
+        etcInquiry.setDataYn("1");
+
+        InquiryEntity inquiry = InquiryEntity.builder()
+                        .inquiryCode(dto.getInquiryCode())
+                        .businessNum(dto.getBusinessNum())
+                        .customerName(dto.getCustomerName())
+                        .billingNum(dto.getBillingNum()).build();
+
+        inquiryRepo.save(inquiry);
+
+    }
 
 
 }

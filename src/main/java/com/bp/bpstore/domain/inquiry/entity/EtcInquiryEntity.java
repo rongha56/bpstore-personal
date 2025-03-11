@@ -30,4 +30,8 @@ public class EtcInquiryEntity {
     @Column(name = "CRTIME")
     @Comment("등록날짜")
     private String createdAt;
+
+    @Column(name = "DISCD")
+    @Comment("데이터 사용여부")
+    private String dataYn;
 }

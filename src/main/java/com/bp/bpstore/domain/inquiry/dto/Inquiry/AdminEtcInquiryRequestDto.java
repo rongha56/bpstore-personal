@@ -11,6 +11,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class AdminEtcInquiryRequestDto {
 
+    private Long id;
+
     private String inquiryCode;
 
     private String businessNum;
