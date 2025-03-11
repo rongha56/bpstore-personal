@@ -39,7 +39,7 @@ public class AdminInquiryController {
 
         Page<InquiryResponseDto> inquiries = inquiryService.getInquiry(pageable, inquiryConditionDto);
 
-        Page<EtcInquiryResponseDto> etcInquiries = inquiryService.getEtcInquiry(pageable2, inquiryConditionDto);
+        Page<AdminEtcInquiryResponseDto> etcInquiries = inquiryService.getEtcInquiry(pageable2, inquiryConditionDto);
 
         Map<String, Object> response = new HashMap<>();
         response.put("inquiries", inquiries);
@@ -58,6 +58,9 @@ public class AdminInquiryController {
     }
 
     /* [기타접수] 문의 등록 및 수정 */
-
+    @PostMapping("/etc/save")
+    public ResponseEntity<String> saveEtcInquiry() {
+        return null;
+    }
 
 }

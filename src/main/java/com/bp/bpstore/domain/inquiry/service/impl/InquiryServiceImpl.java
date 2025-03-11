@@ -11,7 +11,6 @@ import com.bp.bpstore.domain.inquiry.repository.InquiryRepository;
 import com.bp.bpstore.domain.inquiry.service.InquiryService;
 import io.micrometer.common.util.StringUtils;
 import jakarta.mail.MessagingException;
-import jakarta.persistence.criteria.Root;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
@@ -99,9 +98,9 @@ public class InquiryServiceImpl implements InquiryService {
 
     /* [기타접수] 문의 조회 */
     @Override
-    public Page<EtcInquiryResponseDto> getEtcInquiry(Pageable pageable, InquiryConditionDto inquiryConditionDto) {
+    public Page<AdminEtcInquiryResponseDto> getEtcInquiry(Pageable pageable, InquiryConditionDto inquiryConditionDto) {
         Specification<EtcInquiryEntity> spec = (root, query, criteriaBuilder) -> null;
-        return etcInquiryRepository.findAll(spec, pageable).map(item -> modelMapper.map(item, EtcInquiryResponseDto.class));
+        return etcInquiryRepository.findAll(spec, pageable).map(item -> modelMapper.map(item, AdminEtcInquiryResponseDto.class));
     }
     
 

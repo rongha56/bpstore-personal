@@ -9,13 +9,13 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class EtcInquiryResponseDto {
+public class AdminEtcInquiryRequestDto {
 
-    private Long id;
+    private String inquiryCode;
 
-    private String content;
+    private String businessNum;
 
-    private String sendNo;
+    private String customerName;
 
-    private String createdAt;
+    private String billingNum;
 }
