@@ -27,5 +27,9 @@ public class InquiryConditionDto {
 
     private Integer size;
 
+    private Integer etcPage;
+
+    private Integer etcSize;
+
     private List<Long> itemIds;
 }

@@ -6,6 +6,7 @@ import com.bp.bpstore.domain.inquiry.dto.Inquiry.*;
 import com.bp.bpstore.domain.inquiry.dto.email.EmailRequestDto;
 import com.bp.bpstore.domain.inquiry.entity.EtcInquiryEntity;
 import com.bp.bpstore.domain.inquiry.entity.InquiryEntity;
+import com.bp.bpstore.domain.inquiry.repository.EtcInquiryRepository;
 import com.bp.bpstore.domain.inquiry.repository.InquiryRepository;
 import com.bp.bpstore.domain.inquiry.service.InquiryService;
 import io.micrometer.common.util.StringUtils;
@@ -28,6 +29,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class InquiryServiceImpl implements InquiryService {
     private final InquiryRepository inquiryRepo;
+    private final EtcInquiryRepository etcInquiryRepository;
     private final ModelMapper modelMapper;
     private final DateUtil dateUtil;
     private final EmailUtil emailUtil;
@@ -97,9 +99,9 @@ public class InquiryServiceImpl implements InquiryService {
 
     /* [기타접수] 문의 조회 */
     @Override
-    public Page<InquiryResponseDto> getEtcInquiry(Pageable pageable, InquiryConditionDto inquiryConditionDto) {
+    public Page<EtcInquiryResponseDto> getEtcInquiry(Pageable pageable, InquiryConditionDto inquiryConditionDto) {
         Specification<EtcInquiryEntity> spec = (root, query, criteriaBuilder) -> null;
-        return null;
+        return etcInquiryRepository.findAll(spec, pageable).map(item -> modelMapper.map(item, EtcInquiryResponseDto.class));
     }
     
 
