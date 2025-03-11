@@ -4,6 +4,7 @@ import com.bp.bpstore.common.util.DateUtil;
 import com.bp.bpstore.common.util.EmailUtil;
 import com.bp.bpstore.domain.inquiry.dto.Inquiry.*;
 import com.bp.bpstore.domain.inquiry.dto.email.EmailRequestDto;
+import com.bp.bpstore.domain.inquiry.entity.EtcInquiryEntity;
 import com.bp.bpstore.domain.inquiry.entity.InquiryEntity;
 import com.bp.bpstore.domain.inquiry.repository.InquiryRepository;
 import com.bp.bpstore.domain.inquiry.service.InquiryService;
@@ -93,6 +94,14 @@ public class InquiryServiceImpl implements InquiryService {
 
         return inquiryRepo.findAll(spec, pageable).map(item -> modelMapper.map(item, InquiryResponseDto.class));
     }
+
+    /* [기타접수] 문의 조회 */
+    @Override
+    public Page<InquiryResponseDto> getEtcInquiry(Pageable pageable, InquiryConditionDto inquiryConditionDto) {
+        Specification<EtcInquiryEntity> spec = (root, query, criteriaBuilder) -> null;
+        return null;
+    }
+    
 
     @Override
     public InquiryListResponseDto getInquiryByZipCode(String zipCode) {

@@ -31,8 +31,15 @@ public class AdminInquiryController {
                 inquiryConditionDto.getSize() != null ? inquiryConditionDto.getSize() : 5,
                 Sort.by(Sort.Order.desc("createdAt"))
         );
+        Pageable pageable2 = PageRequest.of(
+                inquiryConditionDto.getPage() != null ? inquiryConditionDto.getPage() : 0,
+                inquiryConditionDto.getSize() != null ? inquiryConditionDto.getSize() : 5,
+                Sort.by(Sort.Order.desc("createdAt"))
+        );
 
         Page<InquiryResponseDto> inquiries = inquiryService.getInquiry(pageable, inquiryConditionDto);
+
+        Page<InquiryResponseDto> etcInquiries = inquiryService.getEtcInquiry(pageable2, inquiryConditionDto);
 
         return ResponseEntity.ok(inquiries);
     }
@@ -45,5 +52,8 @@ public class AdminInquiryController {
 
         return ResponseEntity.ok("문의 답변이 정상적으로 완료되었습니다.");
     }
+
+    /* [기타접수] 문의 등록 및 수정 */
+
 
 }
