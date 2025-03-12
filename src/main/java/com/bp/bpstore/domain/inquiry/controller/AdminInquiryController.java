@@ -1,6 +1,6 @@
 package com.bp.bpstore.domain.inquiry.controller;
 
-import com.bp.bpstore.domain.inquiry.dto.Inquiry.*;
+import com.bp.bpstore.domain.inquiry.dto.*;
 import com.bp.bpstore.domain.inquiry.service.InquiryService;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;

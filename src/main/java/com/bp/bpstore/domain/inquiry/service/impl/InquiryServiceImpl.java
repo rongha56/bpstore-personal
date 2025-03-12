@@ -2,7 +2,7 @@ package com.bp.bpstore.domain.inquiry.service.impl;
 
 import com.bp.bpstore.common.util.DateUtil;
 import com.bp.bpstore.common.util.EmailUtil;
-import com.bp.bpstore.domain.inquiry.dto.Inquiry.*;
+import com.bp.bpstore.domain.inquiry.dto.*;
 import com.bp.bpstore.domain.inquiry.dto.email.EmailRequestDto;
 import com.bp.bpstore.domain.inquiry.entity.EtcInquiryEntity;
 import com.bp.bpstore.domain.inquiry.entity.InquiryEntity;
@@ -123,7 +123,7 @@ public class InquiryServiceImpl implements InquiryService {
 
         EmailRequestDto emailRequestDto = EmailRequestDto.builder()
                 .subject("비플 스토어 문의 답변 요청")
-                .fileName("adminFormEmail")
+                .fileName("frontFormEmail")
                 .build();
 
         emailUtil.sendEmail(emailRequestDto);
@@ -154,8 +154,6 @@ public class InquiryServiceImpl implements InquiryService {
             inquiry.setPhoneLines(dto.getPhoneLines());
             inquiry.setLgYn(dto.getLgYn());
             inquiry.setAnswerYn("Y"); // 답변 완료
-            //inquiry.setUpdatedBy("admin"); // TODO: 현재 로그인한 사용자 ID 적용 필요
-            //inquiry.setUpdatedById("admin_id");
             inquiry.setUpdatedAt(LocalDateTime.now());
         } else {
             //답변 있으면 update
@@ -171,8 +169,6 @@ public class InquiryServiceImpl implements InquiryService {
             inquiry.setSmeLines(dto.getSmeLines());
             inquiry.setPhoneLines(dto.getPhoneLines());
             inquiry.setLgYn(dto.getLgYn());
-            //inquiry.setUpdatedBy("admin"); // TODO: 현재 로그인한 사용자 ID 적용 필요
-            //inquiry.setUpdatedById("admin_id");
             inquiry.setUpdatedAt(LocalDateTime.now());
         }
 

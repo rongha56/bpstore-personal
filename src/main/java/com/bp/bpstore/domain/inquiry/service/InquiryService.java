@@ -2,7 +2,7 @@ package com.bp.bpstore.domain.inquiry.service;
 
 import java.io.IOException;
 
-import com.bp.bpstore.domain.inquiry.dto.Inquiry.*;
+import com.bp.bpstore.domain.inquiry.dto.*;
 import jakarta.mail.MessagingException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

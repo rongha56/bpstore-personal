@@ -83,14 +83,6 @@ public class InquiryEntity {
     @Comment("등록자 아이디")
     private String createdById;
 
-    @Column
-    @Comment("수정자")
-    private String updatedBy;
-
-    @Column(nullable = false)
-    @Comment("수정자 아이디")
-    private String updatedById;
-
     @CreationTimestamp
     @Column(name = "created_at", updatable = false, nullable = false)
     @Comment("등록일")

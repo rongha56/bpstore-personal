@@ -1,4 +1,4 @@
-package com.bp.bpstore.domain.inquiry.dto.Inquiry;
+package com.bp.bpstore.domain.inquiry.dto;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -44,10 +44,6 @@ public class InquiryRequestDto {
     private String createdBy;
 
     private String createdById;
-
-    private String updatedBy;
-
-    private String updatedById;
 
     private LocalDateTime createdAt;
 

@@ -1,4 +1,4 @@
-package com.bp.bpstore.domain.inquiry.dto.Inquiry;
+package com.bp.bpstore.domain.inquiry.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

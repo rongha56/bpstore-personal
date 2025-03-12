@@ -1,9 +1,9 @@
 package com.bp.bpstore.domain.inquiry.controller;
 
-import com.bp.bpstore.domain.inquiry.dto.Inquiry.InquiryConditionDto;
-import com.bp.bpstore.domain.inquiry.dto.Inquiry.InquiryListResponseDto;
-import com.bp.bpstore.domain.inquiry.dto.Inquiry.InquiryRequestDto;
-import com.bp.bpstore.domain.inquiry.dto.Inquiry.InquiryResponseDto;
+import com.bp.bpstore.domain.inquiry.dto.InquiryConditionDto;
+import com.bp.bpstore.domain.inquiry.dto.InquiryListResponseDto;
+import com.bp.bpstore.domain.inquiry.dto.InquiryRequestDto;
+import com.bp.bpstore.domain.inquiry.dto.InquiryResponseDto;
 import com.bp.bpstore.domain.inquiry.service.InquiryService;
 import jakarta.mail.MessagingException;
 import jakarta.validation.Valid;
@@ -13,7 +13,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
-import org.springframework.mail.MailException;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
