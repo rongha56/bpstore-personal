@@ -57,7 +57,7 @@ public class AdminInquiryController {
         return ResponseEntity.ok("문의 답변이 정상적으로 완료되었습니다.");
     }
 
-    /* [기타접수] 카테고리 등록 및 수정 */
+    /* [기타접수] 카테고리 등록 */
     @PostMapping("/etc/save")
     public ResponseEntity<String> saveEtcInquiry(@RequestBody AdminEtcInquiryRequestDto adminEtcInquiryRequestDto) {
 
@@ -65,5 +65,15 @@ public class AdminInquiryController {
 
         return ResponseEntity.ok("문의 답변이 정상적으로 완료되었습니다.");
     }
+
+    /* [기타접수] 카테고리 삭제 */
+    @PostMapping("/etc/delete")
+    public ResponseEntity<String> deleteEtcInquiry(@RequestBody AdminEtcInquiryRequestDto adminEtcInquiryRequestDto) {
+
+        inquiryService.deleteEtcInquiry(adminEtcInquiryRequestDto);
+
+        return ResponseEntity.ok("문의가 정상적으로 삭제되었습니다.");
+    }
+
 
 }

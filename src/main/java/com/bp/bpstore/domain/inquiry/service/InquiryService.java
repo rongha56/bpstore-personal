@@ -19,5 +19,7 @@ public interface InquiryService {
    Page<AdminEtcInquiryResponseDto> getEtcInquiry(Pageable pageable, InquiryConditionDto inquiryConditionDto);
 
    void saveEtcInquiry(AdminEtcInquiryRequestDto adminEtcInquiryRequestDto);
+
+   void deleteEtcInquiry(AdminEtcInquiryRequestDto adminEtcInquiryRequestDto);
 }
 

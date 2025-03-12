@@ -201,5 +201,14 @@ public class InquiryServiceImpl implements InquiryService {
 
     }
 
+    /* 기타접수 삭제 */
+    @Transactional
+    @Override
+    public void deleteEtcInquiry(AdminEtcInquiryRequestDto dto) {
+        if(dto.getId() == null) {
+            throw new IllegalArgumentException("삭제할 문의 ID가 없습니다.");
+        }
+        etcInquiryRepo.deleteById(dto.getId());
+    }
 
 }
