@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Email Template</title>
+</head>
+<body>
+<table class="table mb-0" style="width:500px; border:1px solid black; padding:5px; border-collapse:collapse;">
+    <colgroup>
+        <col width="45%">
+        <col width="*">
+    </colgroup>
+    <tr>
+        <th colspan="2" style="background:lightgray; border:1px solid black; padding:10px; font-size:18px; text-align:center;" th:text="${codenm2}"></th>
+    </tr>
+    <tr>
+        <th colspan="2" style="background:lightgray; border:1px solid black; padding:5px; font-size:12px; text-align:center;">문의내역</th>
+    </tr>
+
+    <tr th:if="${bz_type == '501'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">사업자번호</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${businessNum}"></td>
+    </tr>
+    <tr th:if="${bz_type == '501'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">고객명</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${customerName}"></td>
+    </tr>
+    <tr th:if="${bz_type == '501'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">청구계정번호</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${billingNum}"></td>
+    </tr>
+
+    <tr th:if="${bz_type == '502'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">사업자번호</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${businessNum}"></td>
+    </tr>
+    <tr th:if="${bz_type == '502'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">전화번호</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${telNum}"></td>
+    </tr>
+
+    <tr>
+        <th colspan="2" style="background:lightgray; border:1px solid black; padding:5px; font-size:12px; text-align:center;">문의자 정보</th>
+    </tr>
+    <tr>
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">문의자</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${sesName} + '(' + ${sesId} + ')' "></td>
+    </tr>
+    <tr>
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">문의자 번호</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${sesCellphone}"></td>
+    </tr>
+    <tr>
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">문의작성일자</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${cr}"></td>
+    </tr>
+
+    <tr>
+        <td colspan="2" style="margin:auto; text-align:center; height:50px;">
+            <a href="http://bpstore.kr/bz_main.php" target="_blank" style="padding:10px; font-size:20px;">확인하러가기</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
