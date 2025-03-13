@@ -75,16 +75,16 @@ public class InquiryEntity {
     @Comment("인입 방식")
     private String leadYn;
 
-    @Column(updatable = false, nullable = false)
+    @Column(updatable = false)
     @Comment("등록자")
     private String createdBy;
 
-    @Column(name = "agentid", updatable = false, nullable = false)
+    @Column(name = "agentid", updatable = false)
     @Comment("등록자 아이디")
     private String createdById;
 
     @CreationTimestamp
-    @Column(name = "created_at", updatable = false, nullable = false)
+    @Column(name = "created_at", updatable = false)
     @Comment("등록일")
     private LocalDateTime createdAt;
 

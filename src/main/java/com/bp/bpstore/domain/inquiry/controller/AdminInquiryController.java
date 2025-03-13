@@ -63,7 +63,7 @@ public class AdminInquiryController {
 
         inquiryService.saveEtcInquiry(adminEtcInquiryRequestDto);
 
-        return ResponseEntity.ok("문의 답변이 정상적으로 완료되었습니다.");
+        return ResponseEntity.ok("기타 접수 문의가 등록되었습니다.");
     }
 
     /* [기타접수] 카테고리 삭제 */
@@ -72,7 +72,7 @@ public class AdminInquiryController {
 
         inquiryService.deleteEtcInquiry(adminEtcInquiryRequestDto);
 
-        return ResponseEntity.ok("문의가 정상적으로 삭제되었습니다.");
+        return ResponseEntity.ok("기타 접수 문의가 정상적으로 삭제되었습니다.");
     }
 
 

@@ -191,7 +191,8 @@ public class InquiryServiceImpl implements InquiryService {
                         .inquiryCode(dto.getInquiryCode())
                         .businessNum(dto.getBusinessNum())
                         .customerName(dto.getCustomerName())
-                        .billingNum(dto.getBillingNum()).build();
+                        .billingNum(dto.getBillingNum())
+                        .build();
 
         inquiryRepo.save(inquiry);
 
