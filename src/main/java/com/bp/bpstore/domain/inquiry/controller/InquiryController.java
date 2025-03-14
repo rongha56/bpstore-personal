@@ -61,7 +61,10 @@ public class InquiryController {
                 Sort.by(Sort.Order.desc("createdAt"))
         );
         //User정보
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
 
+        inquiryConditionDto.setSearchUserId(userDetails.getUsername());
         //검색 조건 Service에서 처리하고, 전체 리스트 불러오기
         Page<InquiryResponseDto> inquiries = inquiryService.getInquiry(pageable, inquiryConditionDto);
 
