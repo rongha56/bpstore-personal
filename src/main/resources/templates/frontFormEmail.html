@@ -44,20 +44,20 @@
     </tr>
     <tr>
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">문의자</th>
-        <td style="border:1px solid black; padding:5px;" th:text="${sesName} + '(' + ${sesId} + ')' "></td>
+        <td style="border:1px solid black; padding:5px;" th:text="${createdBy} + '(' + ${createdById} + ')' "></td>
     </tr>
     <tr>
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">문의자 번호</th>
-        <td style="border:1px solid black; padding:5px;" th:text="${sesCellphone}"></td>
+        <td style="border:1px solid black; padding:5px;" th:text="${phoneNum}"></td>
     </tr>
     <tr>
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">문의작성일자</th>
-        <td style="border:1px solid black; padding:5px;" th:text="${cr}"></td>
+        <td style="border:1px solid black; padding:5px;" th:text="${createdAt}"></td>
     </tr>
 
     <tr>
         <td colspan="2" style="margin:auto; text-align:center; height:50px;">
-            <a href="http://bpstore.kr/bz_main.php" target="_blank" style="padding:10px; font-size:20px;">확인하러가기</a>
+            <a href="http://bpdev.iq200.co.kr/api/bpstore" target="_blank" style="padding:10px; font-size:20px;">확인하러가기</a>
         </td>
     </tr>
 </table>
