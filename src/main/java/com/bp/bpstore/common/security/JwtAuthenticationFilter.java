@@ -1,17 +1,13 @@
-package com.bp.bpstore.common.filter;
+package com.bp.bpstore.common.security;
 
-import com.bp.bpstore.common.util.JwtUtil;
 import com.bp.bpstore.domain.user.service.UserDetailService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
@@ -39,15 +35,17 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if(token != null && token.startsWith("Bearer ")) {
             String jwtToken = token.substring(7); // "Bearer " 제거
 
+            try {
                 String userId = jwtUtil.extractUserId(jwtToken);
                 if(userId != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                     UserDetails userDetails = userDetailService.loadUserByUsername(userId);
                     UsernamePasswordAuthenticationToken authenticationToken =
-                            new UsernamePasswordAuthenticationToken(userId, null, new ArrayList<>());
+                            new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
                     SecurityContextHolder.getContext().setAuthentication(authenticationToken);
                 }
-
-
+            } catch (Exception e) {
+                System.out.println("❌ JWT 인증 실패: " + e.getMessage());
+            }
 
         }
         filterChain.doFilter(request, response);

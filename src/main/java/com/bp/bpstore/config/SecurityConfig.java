@@ -1,7 +1,7 @@
 package com.bp.bpstore.config;
 
-import com.bp.bpstore.common.filter.JwtAuthenticationFilter;
-import com.bp.bpstore.common.util.JwtUtil;
+import com.bp.bpstore.common.security.JwtAuthenticationFilter;
+import com.bp.bpstore.common.security.JwtUtil;
 import com.bp.bpstore.domain.user.service.UserDetailService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -16,6 +16,9 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
@@ -28,6 +31,13 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
+                .cors(cors -> cors.configurationSource(request -> {
+                    CorsConfiguration config = new CorsConfiguration();
+                    config.setAllowedOrigins(List.of("https://bpdev.iq200.co.kr/api/bpstore"));
+                    config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE"));
+                    config.setAllowedHeaders(List.of("*"));
+                    return config;
+                }))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login", "/inquiries").permitAll() // "/login" 경로는 인증 없이 허용
                         .anyRequest().authenticated()) // "/login" 경로는 인증 없이 허용
