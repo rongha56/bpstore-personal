@@ -17,4 +17,8 @@ public class UserRequestDto {
 
     private String password;
 
+    private String userName;
+
+    private String phoneNum;
+
 }

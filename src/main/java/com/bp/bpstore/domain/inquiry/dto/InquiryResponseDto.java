@@ -45,6 +45,8 @@ public class InquiryResponseDto {
 
     private String createdById;
 
+    private String phoneNum;
+
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;

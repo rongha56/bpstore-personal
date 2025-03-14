@@ -22,6 +22,8 @@ public class UserResponseDto {
 
     private String password2;
 
+    private String phoneNum;
+
     private String userYn;
 
     private String role;

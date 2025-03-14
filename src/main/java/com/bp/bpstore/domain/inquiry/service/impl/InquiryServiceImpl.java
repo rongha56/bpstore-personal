@@ -13,6 +13,7 @@ import io.micrometer.common.util.StringUtils;
 import jakarta.mail.MessagingException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.logging.Log;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -43,7 +44,6 @@ public class InquiryServiceImpl implements InquiryService {
         InquiryResponseDto responseDto = modelMapper.map(entity, InquiryResponseDto.class);
 
         sendAdminNotification(responseDto);
-
         return responseDto;
     }
 

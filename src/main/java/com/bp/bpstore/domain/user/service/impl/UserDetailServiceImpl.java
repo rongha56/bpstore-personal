@@ -1,5 +1,6 @@
 package com.bp.bpstore.domain.user.service.impl;
 
+import com.bp.bpstore.common.security.CustomUserDetails;
 import com.bp.bpstore.domain.user.dto.UserRequestDto;
 import com.bp.bpstore.domain.user.dto.UserResponseDto;
 import com.bp.bpstore.domain.user.entity.UserEntity;
@@ -24,6 +25,6 @@ public class UserDetailServiceImpl implements UserDetailService {
     public UserDetails loadUserByUsername(String userId) throws UsernameNotFoundException {
         UserEntity user = userRepository.findByUserId(userId)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
-        return new User(user.getUserId(), user.getPassword(), new ArrayList<>());
+        return new CustomUserDetails(user);
     }
 }

@@ -1,20 +1,15 @@
 package com.bp.bpstore.domain.user.service.impl;
 
-import com.bp.bpstore.common.util.JwtUtil;
+import com.bp.bpstore.common.security.JwtUtil;
 import com.bp.bpstore.domain.user.dto.UserRequestDto;
-import com.bp.bpstore.domain.user.dto.UserResponseDto;
 import com.bp.bpstore.domain.user.entity.UserEntity;
 import com.bp.bpstore.domain.user.repository.UserRepository;
 import com.bp.bpstore.domain.user.service.LoginService;
-import com.bp.bpstore.domain.user.service.UserDetailService;
 import lombok.RequiredArgsConstructor;
-import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import java.util.Optional;
 
 /*비밀번호 검증 & JWT 발급*/
 @Service

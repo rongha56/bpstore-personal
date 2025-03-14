@@ -34,11 +34,15 @@ public class UserEntity {
     @Comment("암호화 비밀번호")
     private byte[] password2;
 
+    @Column(name = "CELLPHONE")
+    @Comment("핸드폰 번호")
+    private String phoneNum;
+
     @Column(name = "BZ_YN")
-    @Comment("비플스토어 회원 구분")
+    @Comment("비플스토어 회원 구분") //Y:비플 회원
     private String userYn;
 
     @Column(name = "BZLEVEL")
-    @Comment("비플스토어 권한")
+    @Comment("비플스토어 권한")//100:관리자 200:그 외
     private String role;
 }

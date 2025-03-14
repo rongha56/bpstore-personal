@@ -1,5 +1,6 @@
 package com.bp.bpstore.domain.inquiry.controller;
 
+import com.bp.bpstore.common.security.CustomUserDetails;
 import com.bp.bpstore.domain.inquiry.dto.InquiryConditionDto;
 import com.bp.bpstore.domain.inquiry.dto.InquiryListResponseDto;
 import com.bp.bpstore.domain.inquiry.dto.InquiryRequestDto;
@@ -13,6 +14,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,7 +34,19 @@ public class InquiryController {
     @PostMapping
     public ResponseEntity<InquiryResponseDto> createInquiry(@Valid @RequestBody InquiryRequestDto inquiryDto, BindingResult bindingResult) throws IOException, MessagingException {
 
+        //현재 로그인한 사용자 정보 가져오기
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+
+        inquiryDto.setCreatedById(userDetails.getUsername());
+        inquiryDto.setCreatedBy(userDetails.getUserName());
+        inquiryDto.setPhoneNum(userDetails.getPhoneNum());
+
         InquiryResponseDto dto = inquiryService.createInquiry(inquiryDto);
+
+        System.out.println("getUserId"+dto.getCreatedById());
+        System.out.println("getUserName"+dto.getCreatedBy());
+        System.out.println("getPhoneNum"+dto.getPhoneNum());
 
         return ResponseEntity.ok(dto);
     }
