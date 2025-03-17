@@ -1,5 +1,6 @@
 package com.bp.bpstore.common.util;
 
+import com.bp.bpstore.domain.inquiry.dto.InquiryResponseDto;
 import com.bp.bpstore.domain.inquiry.dto.email.EmailRequestDto;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
@@ -31,7 +32,7 @@ public class EmailUtil {
         MimeMessage mimeMessage = javaMailSender.createMimeMessage();
         MimeMessageHelper mimeMessageHelper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
 
-        String content = setContext(emailRequestDto.getFileName());
+        String content = setContext(emailRequestDto.getFileName(), emailRequestDto.getData());
 
         log.info("📩 이메일 전송 대상 (to): {}", this.to);
         log.info("📤 이메일 발신자 (from): {}", this.from);
@@ -51,8 +52,9 @@ public class EmailUtil {
     }
 
     // 📌 Thymeleaf 템플릿 적용 메서드
-    private String setContext(String fileName) {
+    private String setContext(String fileName, InquiryResponseDto inquiry) {
         Context context = new Context();
+        context.setVariable("inquiry", inquiry);
         return templateEngine.process(fileName.replace(".html", ""), context);
     }
 }

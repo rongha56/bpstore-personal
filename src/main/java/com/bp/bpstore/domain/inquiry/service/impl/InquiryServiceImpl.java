@@ -124,6 +124,7 @@ public class InquiryServiceImpl implements InquiryService {
         EmailRequestDto emailRequestDto = EmailRequestDto.builder()
                 .subject("비플 스토어 문의 답변 요청")
                 .fileName("frontFormEmail")
+                .data(inquiry)
                 .build();
 
         emailUtil.sendEmail(emailRequestDto);
