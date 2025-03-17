@@ -87,6 +87,10 @@ public class InquiryEntity {
     @Comment("등록자 휴대폰 번호")
     private String phoneNum;
 
+    @Column
+    @Comment("등록자 이메일")
+    private String email;
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     @Comment("등록일")

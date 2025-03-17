@@ -125,6 +125,7 @@ public class InquiryServiceImpl implements InquiryService {
                 .subject("비플 스토어 문의 답변 요청")
                 .fileName("frontFormEmail")
                 .data(inquiry)
+                .to("bpstore@070uplus.com")
                 .build();
 
         emailUtil.sendEmail(emailRequestDto);
@@ -139,44 +140,48 @@ public class InquiryServiceImpl implements InquiryService {
         InquiryEntity inquiry = inquiryRepo.findById(dto.getId())
                 .orElseThrow(() -> new IllegalArgumentException("해당 ID의 문의가 존재하지 않습니다."));
 
-        if("N".equals(inquiry.getAnswerYn()) || dto.getAnswerYn() == null) {
-            //답변 없으면 create
-            inquiry.setAdminId(dto.getAdminId());
-            inquiry.setSceneYn(dto.getSceneYn());
-            inquiry.setLeadYn(dto.getLeadYn());
-            inquiry.setBuilding(dto.getBuilding());
-            inquiry.setRnYn(dto.getRnYn());
-            inquiry.setElectric(dto.getElectric());
-            inquiry.setInHouse(dto.getInHouse());
-            inquiry.setAnswerEtc(dto.getAnswerEtc());
-            inquiry.setUseYn(dto.getUseYn());
-            inquiry.setArpu(dto.getArpu());
-            inquiry.setSmeLines(dto.getSmeLines());
-            inquiry.setPhoneLines(dto.getPhoneLines());
-            inquiry.setLgYn(dto.getLgYn());
-            inquiry.setAnswerYn("Y"); // 답변 완료
-            inquiry.setUpdatedAt(LocalDateTime.now());
-        } else {
-            //답변 있으면 update
-            inquiry.setSceneYn(dto.getSceneYn());
-            inquiry.setLeadYn(dto.getLeadYn());
-            inquiry.setBuilding(dto.getBuilding());
-            inquiry.setRnYn(dto.getRnYn());
-            inquiry.setElectric(dto.getElectric());
-            inquiry.setInHouse(dto.getInHouse());
-            inquiry.setAnswerEtc(dto.getAnswerEtc());
-            inquiry.setUseYn(dto.getUseYn());
-            inquiry.setArpu(dto.getArpu());
-            inquiry.setSmeLines(dto.getSmeLines());
-            inquiry.setPhoneLines(dto.getPhoneLines());
-            inquiry.setLgYn(dto.getLgYn());
-            inquiry.setUpdatedAt(LocalDateTime.now());
-        }
+        boolean isFirstAnswer = "N".equals(inquiry.getAnswerYn()) || dto.getAnswerYn() == null;
+
+        // 문의 답변 등록 또는 수정
+        inquiry.setAdminId(dto.getAdminId());
+        inquiry.setSceneYn(dto.getSceneYn());
+        inquiry.setLeadYn(dto.getLeadYn());
+        inquiry.setBuilding(dto.getBuilding());
+        inquiry.setRnYn(dto.getRnYn());
+        inquiry.setElectric(dto.getElectric());
+        inquiry.setInHouse(dto.getInHouse());
+        inquiry.setAnswerEtc(dto.getAnswerEtc());
+        inquiry.setUseYn(dto.getUseYn());
+        inquiry.setArpu(dto.getArpu());
+        inquiry.setSmeLines(dto.getSmeLines());
+        inquiry.setPhoneLines(dto.getPhoneLines());
+        inquiry.setLgYn(dto.getLgYn());
+        inquiry.setAnswerYn("Y"); // 답변 완료
+        inquiry.setUpdatedAt(LocalDateTime.now());
+
 
         inquiryRepo.save(inquiry);
 
+        InquiryResponseDto responseDto = modelMapper.map(inquiry, InquiryResponseDto.class);
+        try {
+            sendClientNotification(responseDto);
+        } catch (MessagingException ignored) {
+
+        }
     }
 
+    /* Email 관련 로직 */
+    private void sendClientNotification(InquiryResponseDto inquiry) throws MessagingException {
+
+        EmailRequestDto emailRequestDto = EmailRequestDto.builder()
+                .subject("비플 스토어 문의 답변")
+                .fileName("adminFormEmail")
+                .data(inquiry)
+                .to(inquiry.getEmail())
+                .build();
+
+        emailUtil.sendEmail(emailRequestDto);
+    }
     /* 기타접수 답변 등록 및 수정 */
     @Transactional
     @Override

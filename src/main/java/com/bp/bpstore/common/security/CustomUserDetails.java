@@ -13,6 +13,7 @@ public class CustomUserDetails implements UserDetails {
     private final String userName;
     private final String password;
     private final String phoneNum;
+    private final String email;
     private final String role;
 
     public CustomUserDetails(UserEntity user) {
@@ -20,6 +21,7 @@ public class CustomUserDetails implements UserDetails {
         this.userName = user.getUserName();
         this.password = user.getPassword();
         this.phoneNum = user.getPhoneNum();
+        this.email = user.getEmail();
         this.role = user.getRole();
     }
 
@@ -34,6 +36,7 @@ public class CustomUserDetails implements UserDetails {
     public String getUsername() { return userId; }
     public String getUserName() { return userName; }
     public String getPhoneNum() { return phoneNum; }
+    public String getEmail() { return email; }
     @Override
     public boolean isAccountNonExpired() { return true; }
     @Override

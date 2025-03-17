@@ -21,10 +21,7 @@ public class EmailUtil {
     private final JavaMailSender javaMailSender;
     private final TemplateEngine templateEngine;
 
-    @Value("${mail.to}")
-    private String to;
-
-    @Value("${spring.mail.username}")
+    @Value("bpstore_smtp@gmail.com")
     private String from;
 
     @Async
@@ -34,11 +31,11 @@ public class EmailUtil {
 
         String content = setContext(emailRequestDto.getFileName(), emailRequestDto.getData());
 
-        log.info("📩 이메일 전송 대상 (to): {}", this.to);
+        log.info("📩 이메일 전송 대상 (to): {}", emailRequestDto.getTo());
         log.info("📤 이메일 발신자 (from): {}", this.from);
 
         // 수신자 설정
-        mimeMessageHelper.setTo(this.to);
+        mimeMessageHelper.setTo(emailRequestDto.getTo());
 
         // 발신자 설정
         mimeMessageHelper.setFrom(this.from);

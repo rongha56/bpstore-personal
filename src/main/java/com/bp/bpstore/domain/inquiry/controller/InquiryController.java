@@ -41,6 +41,7 @@ public class InquiryController {
         inquiryDto.setCreatedById(userDetails.getUsername());
         inquiryDto.setCreatedBy(userDetails.getUserName());
         inquiryDto.setPhoneNum(userDetails.getPhoneNum());
+        inquiryDto.setEmail(userDetails.getEmail());
 
         InquiryResponseDto dto = inquiryService.createInquiry(inquiryDto);
 

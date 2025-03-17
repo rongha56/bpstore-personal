@@ -47,6 +47,8 @@ public class InquiryRequestDto {
 
     private String phoneNum;
 
+    private String email;
+
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;

@@ -38,6 +38,10 @@ public class UserEntity {
     @Comment("핸드폰 번호")
     private String phoneNum;
 
+    @Column(name = "EMAIL")
+    @Comment("이메일")
+    private String email;
+
     @Column(name = "BZ_YN")
     @Comment("비플스토어 회원 구분") //Y:비플 회원
     private String userYn;
