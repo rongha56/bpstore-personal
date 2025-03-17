@@ -101,6 +101,14 @@ public class InquiryEntity {
     @Comment("답변자")
     private String adminId;
 
+    @Column
+    @Comment("답변자 이름")
+    private String adminName;
+
+    @Column
+    @Comment("답변자 핸드폰 번호")
+    private String adminPhoneNum;
+
     @Column(name = "a_avail_f_yn")
     @Comment("현장실사")
     private String sceneYn;
