@@ -53,6 +53,10 @@ public class InquiryResponseDto {
 
     private String adminId;
 
+    private String adminName;
+
+    private String adminPhoneNum;
+
     private String sceneYn;
 
     private String building;

@@ -1,5 +1,6 @@
 package com.bp.bpstore.domain.inquiry.controller;
 
+import com.bp.bpstore.common.security.CustomUserDetails;
 import com.bp.bpstore.domain.inquiry.dto.*;
 import com.bp.bpstore.domain.inquiry.service.InquiryService;
 import lombok.RequiredArgsConstructor;
@@ -9,6 +10,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -50,9 +53,17 @@ public class AdminInquiryController {
 
     /* [홈페이지 문의] 문의 등록 및 수정 */
     @PostMapping("/save")
-    public ResponseEntity<String> saveInquiry(@RequestBody AdminInquiryRequestDto adminInquiryRequestDto) {
+    public ResponseEntity<String> saveInquiry(@RequestBody AdminInquiryRequestDto inquiryDto) {
 
-        inquiryService.saveInquiry(adminInquiryRequestDto);
+        //현재 로그인한 사용자 정보 가져오기
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+
+        inquiryDto.setAdminId(userDetails.getUsername());
+        inquiryDto.setAdminName(userDetails.getUserName());
+        inquiryDto.setAdminPhoneNum(userDetails.getPhoneNum());
+
+        inquiryService.saveInquiry(inquiryDto);
 
         return ResponseEntity.ok("문의 답변이 정상적으로 완료되었습니다.");
     }

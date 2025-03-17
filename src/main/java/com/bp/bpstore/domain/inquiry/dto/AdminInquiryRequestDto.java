@@ -19,6 +19,10 @@ public class AdminInquiryRequestDto {
 
     private String adminId;
 
+    private String adminName;
+
+    private String adminPhoneNum;
+
     private String sceneYn;
 
     private String building;
