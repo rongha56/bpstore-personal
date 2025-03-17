@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>문의 답변 알림</title>
+</head>
+<body>
+<table class="table mb-0" style="border:1px solid black; padding:5px; border-collapse:collapse;">
+    <colgroup>
+        <col width="40%">
+        <col width="*">
+    </colgroup>
+    <tr>
+        <th colspan="2" style="border:1px solid black; padding:10px; font-size:18px; text-align:center;"
+            th:text="${T(com.bp.bpstore.common.enums.InquiryType).valueOf('CODE_' + inquiry.inquiryCode).description}"></th>
+    </tr>
+
+    <tr th:if="${bz_type == '501'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">ARPU</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.arpu}"></td>
+    </tr>
+    <tr th:if="${bz_type == '501'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">오피스넷</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.smeLines}"></td>
+    </tr>
+    <tr th:if="${bz_type == '501'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">전화</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.phoneLines}"></td>
+    </tr>
+    <tr th:if="${bz_type == '502'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">사용여부</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.lgYn}"></td>
+    </tr>
+    <tr th:if="${bz_type == '502'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">고객명</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.customerName}"></td>
+    </tr>
+
+    <tr>
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">답변작성자</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.adminId}"></td>
+    </tr>
+    <tr>
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">답변작성일자</th>
+        <td style="border:1px solid black; padding:5px;" th:text=""></td>
+    </tr>
+
+    <!-- 답변 내용 -->
+    <tr>
+        <th colspan="2" style="background:lightgray; border:1px solid black; padding:5px; font-size:12px; text-align:center;">답변 내용</th>
+    </tr>
+    <tr>
+        <td colspan="2" style="border:1px solid black; padding:5px;" th:utext="${inquiry.replyContent}"></td>
+    </tr>
+</table>
+</body>
+</html>
