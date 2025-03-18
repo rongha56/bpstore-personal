@@ -35,11 +35,7 @@ public class InquiryEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "a_agentid", referencedColumnName = "AGENTID", insertable = false, updatable = false)
     @Comment("답변자")
-    private UserEntity user;  // UserEntity와 연관 관계 설정
-
-    @Column(name = "a_agentid")
-    @Comment("답변자")
-    private String adminId; // 기존 adminId 유지 (JoinColumn을 위해 필요)
+    private UserEntity user;
 
     @Column(name = "b_num")
     @Comment("사업자 번호")

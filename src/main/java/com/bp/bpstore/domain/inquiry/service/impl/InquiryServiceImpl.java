@@ -152,7 +152,6 @@ public class InquiryServiceImpl implements InquiryService {
 
         // 문의 답변 등록 또는 수정
         inquiry.setUser(admin);
-        inquiry.setAdminId(admin.getUserId());
         inquiry.setSceneYn(dto.getSceneYn());
         inquiry.setLeadYn(dto.getLeadYn());
         inquiry.setBuilding(dto.getBuilding());

@@ -18,7 +18,7 @@ public class UserEntity {
     @Column(name = "AGENTSEQ")
     private Long id;
 
-    @Column(name = "AGENTID")
+    @Column(name = "AGENTID", unique = true, nullable = false)
     @Comment("회원 아이디")
     private String userId;
 
