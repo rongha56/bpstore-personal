@@ -51,21 +51,19 @@ public class AdminInquiryController {
         return ResponseEntity.ok(response);
     }
 
-    /* [홈페이지 문의] 문의 등록 및 수정 */
+    /* [홈페이지 문의] 문의 답변 등록 및 수정 */
     @PostMapping("/save")
-    public ResponseEntity<String> saveInquiry(@RequestBody AdminInquiryRequestDto inquiryDto) {
+    public ResponseEntity<InquiryResponseDto> saveInquiry(@RequestBody AdminInquiryRequestDto inquiryDto) {
 
         //현재 로그인한 사용자 정보 가져오기
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
 
         inquiryDto.setAdminId(userDetails.getUsername());
-        inquiryDto.setAdminName(userDetails.getUserName());
-        inquiryDto.setAdminPhoneNum(userDetails.getPhoneNum());
 
-        inquiryService.saveInquiry(inquiryDto);
+        InquiryResponseDto responseDto = inquiryService.saveInquiry(inquiryDto);
 
-        return ResponseEntity.ok("문의 답변이 정상적으로 완료되었습니다.");
+        return ResponseEntity.ok(responseDto);
     }
 
     /* [기타접수] 카테고리 등록 */

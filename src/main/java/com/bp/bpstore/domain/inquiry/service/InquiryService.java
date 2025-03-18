@@ -14,7 +14,7 @@ public interface InquiryService {
 
    InquiryListResponseDto getInquiryByZipCode(String zipCode);
 
-   void saveInquiry(AdminInquiryRequestDto adminInquiryRequestDto);
+   InquiryResponseDto saveInquiry(AdminInquiryRequestDto adminInquiryRequestDto);
 
    Page<AdminEtcInquiryResponseDto> getEtcInquiry(Pageable pageable, InquiryConditionDto inquiryConditionDto);
 

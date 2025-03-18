@@ -1,5 +1,6 @@
 package com.bp.bpstore.domain.inquiry.dto;
 
+import com.bp.bpstore.domain.user.dto.UserResponseDto;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -82,4 +83,6 @@ public class InquiryResponseDto {
     private String lgYn;
 
     private String answerYn;
+
+    private UserResponseDto userDto;
 }

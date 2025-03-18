@@ -9,6 +9,9 @@ import com.bp.bpstore.domain.inquiry.entity.InquiryEntity;
 import com.bp.bpstore.domain.inquiry.repository.EtcInquiryRepository;
 import com.bp.bpstore.domain.inquiry.repository.InquiryRepository;
 import com.bp.bpstore.domain.inquiry.service.InquiryService;
+import com.bp.bpstore.domain.user.dto.UserResponseDto;
+import com.bp.bpstore.domain.user.entity.UserEntity;
+import com.bp.bpstore.domain.user.repository.UserRepository;
 import io.micrometer.common.util.StringUtils;
 import jakarta.mail.MessagingException;
 import jakarta.transaction.Transactional;
@@ -30,6 +33,7 @@ import java.util.stream.Collectors;
 public class InquiryServiceImpl implements InquiryService {
     private final InquiryRepository inquiryRepo;
     private final EtcInquiryRepository etcInquiryRepo;
+    private final UserRepository userRepo;
     private final ModelMapper modelMapper;
     private final DateUtil dateUtil;
     private final EmailUtil emailUtil;
@@ -76,6 +80,7 @@ public class InquiryServiceImpl implements InquiryService {
                             builder.like(root.get("addrCode"), searchValue),
                             builder.like(root.get("addrCode2"), searchValue),
                             builder.like(root.get("addrCode3"), searchValue),
+                            builder.like(root.get("zipCode"), searchValue),
                             builder.like(root.get("corporateNum"), searchValue),
                             builder.like(root.get("etcContent"), searchValue),
                             builder.like(root.get("createdBy"), searchValue),
@@ -136,14 +141,18 @@ public class InquiryServiceImpl implements InquiryService {
     /* 문의 답변 등록 및 수정 */
     @Transactional
     @Override
-    public void saveInquiry(AdminInquiryRequestDto dto) {
+    public InquiryResponseDto saveInquiry(AdminInquiryRequestDto dto) {
         InquiryEntity inquiry = inquiryRepo.findById(dto.getId())
                 .orElseThrow(() -> new IllegalArgumentException("해당 ID의 문의가 존재하지 않습니다."));
 
         boolean isFirstAnswer = "N".equals(inquiry.getAnswerYn()) || dto.getAnswerYn() == null;
 
+        UserEntity admin = userRepo.findByUserId(dto.getAdminId())
+                .orElseThrow(() -> new RuntimeException("해당 관리자 ID를 찾을 수 없습니다."));
+
         // 문의 답변 등록 또는 수정
-        inquiry.setAdminId(dto.getAdminId());
+        inquiry.setUser(admin);
+        inquiry.setAdminId(admin.getUserId());
         inquiry.setSceneYn(dto.getSceneYn());
         inquiry.setLeadYn(dto.getLeadYn());
         inquiry.setBuilding(dto.getBuilding());
@@ -163,11 +172,14 @@ public class InquiryServiceImpl implements InquiryService {
         inquiryRepo.save(inquiry);
 
         InquiryResponseDto responseDto = modelMapper.map(inquiry, InquiryResponseDto.class);
+
+        responseDto.setUserDto(modelMapper.map(admin, UserResponseDto.class));
+
         try {
             sendClientNotification(responseDto);
-        } catch (MessagingException ignored) {
+        } catch (MessagingException ignored) {}
 
-        }
+        return responseDto;
     }
 
     /* Email 관련 로직 */

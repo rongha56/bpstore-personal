@@ -1,5 +1,6 @@
 package com.bp.bpstore.domain.inquiry.entity;
 
+import com.bp.bpstore.domain.user.entity.UserEntity;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.Comment;
@@ -30,7 +31,16 @@ public class InquiryEntity {
     @Column(name = "re", nullable = false)
     @Comment("재문의 여부")
     private String reInquiry;
-    
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "a_agentid", referencedColumnName = "AGENTID", insertable = false, updatable = false)
+    @Comment("답변자")
+    private UserEntity user;  // UserEntity와 연관 관계 설정
+
+    @Column(name = "a_agentid")
+    @Comment("답변자")
+    private String adminId; // 기존 adminId 유지 (JoinColumn을 위해 필요)
+
     @Column(name = "b_num")
     @Comment("사업자 번호")
     private String businessNum;
@@ -100,18 +110,6 @@ public class InquiryEntity {
     @Column(name = "updated_at")
     @Comment("수정일")
     private LocalDateTime updatedAt;
-
-    @Column(name = "a_agentid")
-    @Comment("답변자")
-    private String adminId;
-
-    @Column
-    @Comment("답변자 이름")
-    private String adminName;
-
-    @Column
-    @Comment("답변자 핸드폰 번호")
-    private String adminPhoneNum;
 
     @Column(name = "a_avail_f_yn")
     @Comment("현장실사")

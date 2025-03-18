@@ -24,6 +24,8 @@ public class UserResponseDto {
 
     private String phoneNum;
 
+    private String email;
+
     private String userYn;
 
     private String role;

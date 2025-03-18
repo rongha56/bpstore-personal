@@ -49,6 +49,8 @@ public class InquiryRequestDto {
 
     private String email;
 
+    private String adminId;
+
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
