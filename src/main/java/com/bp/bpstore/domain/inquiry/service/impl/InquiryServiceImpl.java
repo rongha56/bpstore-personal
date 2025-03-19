@@ -130,7 +130,8 @@ public class InquiryServiceImpl implements InquiryService {
                 .subject("비플 스토어 문의 답변 요청")
                 .fileName("frontFormEmail")
                 .data(inquiry)
-                .to("bpstore@070uplus.com")
+                //.to("bpstore@070uplus.com")
+                .to("josy0708@naver.com")
                 .build();
 
         emailUtil.sendEmail(emailRequestDto);
