@@ -98,7 +98,14 @@ public class InquiryServiceImpl implements InquiryService {
                     -> builder.equal(root.get("answerYn"), inquiryConditionDto.getSearchStatus()));
         }
 
-        return inquiryRepo.findAll(spec, pageable).map(item -> modelMapper.map(item, InquiryResponseDto.class));
+        //return inquiryRepo.findAll(spec, pageable).map(item -> modelMapper.map(item, InquiryResponseDto.class));
+        return inquiryRepo.findAll(spec, pageable).map(item -> {
+            InquiryResponseDto responseDto = modelMapper.map(item, InquiryResponseDto.class);
+            if(item.getUser() != null) {
+                responseDto.setUserDto(modelMapper.map(item.getUser(), UserResponseDto.class));
+            }
+            return responseDto;
+        });
     }
 
     /* [기타접수] 문의 조회 */
@@ -153,6 +160,7 @@ public class InquiryServiceImpl implements InquiryService {
 
         // 문의 답변 등록 또는 수정
         inquiry.setUser(admin);
+        inquiry.setAdminId(admin.getUserId());
         inquiry.setSceneYn(dto.getSceneYn());
         inquiry.setLeadYn(dto.getLeadYn());
         inquiry.setBuilding(dto.getBuilding());

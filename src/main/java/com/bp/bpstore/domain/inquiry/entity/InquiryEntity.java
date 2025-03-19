@@ -32,10 +32,14 @@ public class InquiryEntity {
     @Comment("재문의 여부")
     private String reInquiry;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "a_agentid", referencedColumnName = "AGENTID", insertable = false, updatable = false)
     @Comment("답변자")
     private UserEntity user;
+
+    @Column(name = "a_agentid")
+    @Comment("답변자 ID")
+    private String adminId;
 
     @Column(name = "b_num")
     @Comment("사업자 번호")
