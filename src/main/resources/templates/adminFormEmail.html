@@ -29,7 +29,7 @@
     </tr>
     <tr th:if="${bz_type == '502'}">
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">사용여부</th>
-        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.lgYn}"></td>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.useYn}"></td>
     </tr>
     <tr th:if="${bz_type == '502'}">
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">고객명</th>
@@ -42,7 +42,7 @@
     </tr>
     <tr>
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">답변작성일자</th>
-        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.today}"></td>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.updatedAt}"></td>
     </tr>
 
     <!-- 답변 내용 -->

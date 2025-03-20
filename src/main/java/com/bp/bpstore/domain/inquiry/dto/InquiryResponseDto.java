@@ -68,7 +68,7 @@ public class InquiryResponseDto {
 
     private String electric;
 
-    private String inhouse;
+    private String inHouse;
 
     private String answerEtc;
 
