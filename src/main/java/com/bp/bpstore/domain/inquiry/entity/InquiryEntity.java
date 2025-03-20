@@ -136,7 +136,7 @@ public class InquiryEntity {
     private String answerEtc;
 
     @Column(name = "a_use_yn")
-    @Comment("사전조회")
+    @Comment("사전조회/LG사용여부")
     private String useYn;
 
     @Column(name = "a_arpu")
@@ -152,8 +152,8 @@ public class InquiryEntity {
     private String phoneLines;
 
     @Column(name = "discd")
-    @Comment("LG사용여부")
-    private String lgYn;
+    @Comment("사용여부")
+    private String dataYn;
 
     @Column(name = "answer_yn")
     @Comment("답변여부")

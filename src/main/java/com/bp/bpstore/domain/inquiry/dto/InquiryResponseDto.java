@@ -80,7 +80,7 @@ public class InquiryResponseDto {
 
     private String phoneLines;
 
-    private String lgYn;
+    private String dataYn;
 
     private String answerYn;
 

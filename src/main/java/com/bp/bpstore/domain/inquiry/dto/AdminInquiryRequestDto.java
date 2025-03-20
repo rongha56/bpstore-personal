@@ -39,7 +39,7 @@ public class AdminInquiryRequestDto {
 
     private String phoneLines;
 
-    private String lgYn;
+    private String dataYn;
 
     private String answerYn;
 }

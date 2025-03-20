@@ -172,7 +172,7 @@ public class InquiryServiceImpl implements InquiryService {
         inquiry.setArpu(dto.getArpu());
         inquiry.setSmeLines(dto.getSmeLines());
         inquiry.setPhoneLines(dto.getPhoneLines());
-        inquiry.setLgYn(dto.getLgYn());
+        inquiry.setDataYn(dto.getDataYn());
         inquiry.setAnswerYn("Y"); // 답변 완료
         inquiry.setUpdatedAt(LocalDateTime.now());
 
