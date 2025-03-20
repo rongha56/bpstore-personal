@@ -42,7 +42,7 @@
     </tr>
     <tr>
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">답변작성일자</th>
-        <td style="border:1px solid black; padding:5px;"></td>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.today}"></td>
     </tr>
 
     <!-- 답변 내용 -->
@@ -50,7 +50,7 @@
         <th colspan="2" style="background:lightgray; border:1px solid black; padding:5px; font-size:12px; text-align:center;">답변 내용</th>
     </tr>
     <tr>
-        <td colspan="2" style="border:1px solid black; padding:5px;"></td>
+        <td colspan="2" style="border:1px solid black; padding:5px;" th:utext="${inquiry.answerEtc}"></td>
     </tr>
 </table>
 </body>

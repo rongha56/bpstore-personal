@@ -1,9 +1,9 @@
 package com.bp.bpstore.domain.user.service;
 
 import com.bp.bpstore.domain.user.dto.UserRequestDto;
-import org.springframework.stereotype.Service;
+import com.bp.bpstore.domain.user.dto.UserResponseDto;
 
 public interface LoginService {
-    String authenticate(UserRequestDto user);
+    UserResponseDto authenticate(UserRequestDto user);
 }
 

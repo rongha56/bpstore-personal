@@ -1,6 +1,7 @@
 package com.bp.bpstore.domain.user.controller;
 
 import com.bp.bpstore.domain.user.dto.UserRequestDto;
+import com.bp.bpstore.domain.user.dto.UserResponseDto;
 import com.bp.bpstore.domain.user.service.LoginService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -15,9 +16,9 @@ public class AuthController {
     private LoginService loginService;
 
     @PostMapping("/login")
-    public ResponseEntity<String> login(@RequestBody UserRequestDto userRequestDto) {
-        String token = loginService.authenticate(userRequestDto);
-        return ResponseEntity.ok(token);
+    public ResponseEntity<UserResponseDto> login(@RequestBody UserRequestDto userRequestDto) {
+        UserResponseDto response = loginService.authenticate(userRequestDto);
+        return ResponseEntity.ok(response);
     }
 
 }

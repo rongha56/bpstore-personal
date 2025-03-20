@@ -1,5 +1,6 @@
 package com.bp.bpstore.common.security;
 import com.bp.bpstore.config.JwtConfig;
+import com.bp.bpstore.domain.user.entity.UserEntity;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtParser;
 import io.jsonwebtoken.Jwts;
@@ -18,9 +19,11 @@ public class JwtUtil {
     private final JwtConfig jwtConfig;
 
     /* JWT 생성 */
-    public String generateToken(String userId) {
+    public String generateToken(UserEntity user) {
         return Jwts.builder()
-                .setSubject(userId)
+                .setSubject(user.getUserId())
+                .claim("userId", user.getUserId())
+                .claim("userName", user.getUserName())
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + jwtConfig.getExpiration())) // 1시간 후 만료
                 .signWith(Keys.hmacShaKeyFor(jwtConfig.getSecret().getBytes()), SignatureAlgorithm.HS256)

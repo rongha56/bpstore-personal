@@ -176,7 +176,6 @@ public class InquiryServiceImpl implements InquiryService {
         inquiry.setAnswerYn("Y"); // 답변 완료
         inquiry.setUpdatedAt(LocalDateTime.now());
 
-
         inquiryRepo.save(inquiry);
 
         InquiryResponseDto responseDto = modelMapper.map(inquiry, InquiryResponseDto.class);

@@ -2,6 +2,7 @@ package com.bp.bpstore.domain.user.service.impl;
 
 import com.bp.bpstore.common.security.JwtUtil;
 import com.bp.bpstore.domain.user.dto.UserRequestDto;
+import com.bp.bpstore.domain.user.dto.UserResponseDto;
 import com.bp.bpstore.domain.user.entity.UserEntity;
 import com.bp.bpstore.domain.user.repository.UserRepository;
 import com.bp.bpstore.domain.user.service.LoginService;
@@ -20,12 +21,20 @@ public class LoninServiceImpl implements LoginService {
     private final JwtUtil jwtUtil;
 
 
-    public String authenticate(UserRequestDto userRequestDto) {
+    public UserResponseDto authenticate(UserRequestDto userRequestDto) {
         UserEntity user = userRepository.findByUserId(userRequestDto.getUserId()).orElseThrow(() -> new UsernameNotFoundException("User not found"));
 
         if(!passwordEncoder.matches(user.getPassword(), passwordEncoder.encode(userRequestDto.getPassword()))) {
             throw new BadCredentialsException("Invalid password");
         }
-        return jwtUtil.generateToken(user.getUserId());
+
+        String token = jwtUtil.generateToken(user);
+
+        return UserResponseDto.builder()
+                .token(token)
+                .id(user.getId())
+                .userId(user.getUserId())
+                .userName(user.getUserName())
+                .build();
     }
 }

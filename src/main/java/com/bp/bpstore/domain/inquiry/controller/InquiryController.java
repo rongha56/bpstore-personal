@@ -52,8 +52,8 @@ public class InquiryController {
         return ResponseEntity.ok(dto);
     }
 
-    @PostMapping("/list")
-    public ResponseEntity<Page<InquiryResponseDto>> getInquiry(@RequestBody InquiryConditionDto inquiryConditionDto) {
+    @GetMapping("/list")
+    public ResponseEntity<Page<InquiryResponseDto>> getInquiry(@ModelAttribute InquiryConditionDto inquiryConditionDto) {
 
         //페이징
         Pageable pageable = PageRequest.of(
@@ -68,7 +68,6 @@ public class InquiryController {
         inquiryConditionDto.setSearchUserId(userDetails.getUsername());
         //검색 조건 Service에서 처리하고, 전체 리스트 불러오기
         Page<InquiryResponseDto> inquiries = inquiryService.getInquiry(pageable, inquiryConditionDto);
-
 
         return ResponseEntity.ok(inquiries);
     }
