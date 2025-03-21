@@ -67,7 +67,6 @@ public class InquiryServiceImpl implements InquiryService {
                     dateUtil.getStringToLocalDateTime(inquiryConditionDto.getSearchAtStart()+" 00:00:00", "yyyy-MM-dd HH:mm:ss"),
                     dateUtil.getStringToLocalDateTime(inquiryConditionDto.getSearchAtEnd()+" 23:59:59", "yyyy-MM-dd HH:mm:ss")));
         }
-
         //검색어
         if(!StringUtils.isEmpty(inquiryConditionDto.getSearchValue())) {
             String searchValue = "%" + inquiryConditionDto.getSearchValue() + "%";
@@ -97,7 +96,6 @@ public class InquiryServiceImpl implements InquiryService {
             spec = spec.and((root, query, builder)
                     -> builder.equal(root.get("answerYn"), inquiryConditionDto.getSearchStatus()));
         }
-
         //return inquiryRepo.findAll(spec, pageable).map(item -> modelMapper.map(item, InquiryResponseDto.class));
         return inquiryRepo.findAll(spec, pageable).map(item -> {
             InquiryResponseDto responseDto = modelMapper.map(item, InquiryResponseDto.class);
@@ -114,8 +112,6 @@ public class InquiryServiceImpl implements InquiryService {
         Specification<EtcInquiryEntity> spec = (root, query, criteriaBuilder) -> null;
         return etcInquiryRepo.findAll(spec, pageable).map(item -> modelMapper.map(item, AdminEtcInquiryResponseDto.class));
     }
-    
-
     @Override
     public InquiryListResponseDto getInquiryByZipCode(String zipCode) {
         /* zipCode로 모든 데이터 가져오기 */
@@ -127,9 +123,7 @@ public class InquiryServiceImpl implements InquiryService {
         long totalCount = inquiryRepo.countByZipCode(zipCode);
 
         return new InquiryListResponseDto(inquiries, totalCount);
-
     }
-
     /* Email 관련 로직 */
     private void sendAdminNotification(InquiryResponseDto inquiry) throws MessagingException {
 
@@ -145,7 +139,6 @@ public class InquiryServiceImpl implements InquiryService {
     }
 
     // 관리자 //
-
     /* 문의 답변 등록 및 수정 */
     @Transactional
     @Override
@@ -188,7 +181,6 @@ public class InquiryServiceImpl implements InquiryService {
 
         return responseDto;
     }
-
     /* Email 관련 로직 */
     private void sendClientNotification(InquiryResponseDto inquiry) throws MessagingException {
 
@@ -222,7 +214,6 @@ public class InquiryServiceImpl implements InquiryService {
         inquiryRepo.save(inquiry);
 
     }
-
     /* 기타접수 삭제 */
     @Transactional
     @Override
@@ -232,5 +223,4 @@ public class InquiryServiceImpl implements InquiryService {
         }
         etcInquiryRepo.deleteById(dto.getId());
     }
-
 }
