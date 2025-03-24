@@ -45,12 +45,14 @@ public class InquiryController {
 
         InquiryResponseDto dto = inquiryService.createInquiry(inquiryDto);
 
-        System.out.println("getUserId"+dto.getCreatedById());
-        System.out.println("getUserName"+dto.getCreatedBy());
-        System.out.println("getPhoneNum"+dto.getPhoneNum());
+        System.out.println("getUserId : "+dto.getCreatedById());
+        System.out.println("getUserName : "+dto.getCreatedBy());
+        System.out.println("getPhoneNum : "+dto.getPhoneNum());
 
         return ResponseEntity.ok(dto);
     }
+
+
 
     @GetMapping("/list")
     public ResponseEntity<Page<InquiryResponseDto>> getInquiry(@ModelAttribute InquiryConditionDto inquiryConditionDto) {
