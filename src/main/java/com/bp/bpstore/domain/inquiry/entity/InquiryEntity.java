@@ -106,7 +106,6 @@ public class InquiryEntity {
     @Comment("등록일")
     private LocalDateTime createdAt;
 
-    @UpdateTimestamp
     @Column(name = "updated_at")
     @Comment("수정일")
     private LocalDateTime updatedAt;
