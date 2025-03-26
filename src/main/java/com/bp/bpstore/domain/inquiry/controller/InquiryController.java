@@ -45,10 +45,6 @@ public class InquiryController {
 
         InquiryResponseDto dto = inquiryService.createInquiry(inquiryDto);
 
-        System.out.println("getUserId : "+dto.getCreatedById());
-        System.out.println("getUserName : "+dto.getCreatedBy());
-        System.out.println("getPhoneNum : "+dto.getPhoneNum());
-
         return ResponseEntity.ok(dto);
     }
 
