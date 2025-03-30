@@ -84,5 +84,4 @@ public class AdminInquiryController {
         return ResponseEntity.ok("기타 접수 문의가 정상적으로 삭제되었습니다.");
     }
 
-
 }
