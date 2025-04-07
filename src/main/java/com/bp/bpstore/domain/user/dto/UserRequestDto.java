@@ -11,14 +11,14 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class UserRequestDto {
 
-    private Long id;
+    private Long userSeqNo;
 
     private String userId;
 
-    private String password;
-
     private String userName;
 
-    private String phoneNum;
+    private String userPw;
+
+    private String hpTelNum;
 
 }

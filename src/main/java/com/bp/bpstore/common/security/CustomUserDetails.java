@@ -11,32 +11,32 @@ public class CustomUserDetails implements UserDetails {
 
     private final String userId;
     private final String userName;
-    private final String password;
-    private final String phoneNum;
-    private final String email;
-    private final String role;
+    private final String userPw;
+    private final String hpTelNum;
+    private final String emailAddress;
+    private final String userLevel;
 
     public CustomUserDetails(UserEntity user) {
         this.userId = user.getUserId();
         this.userName = user.getUserName();
-        this.password = user.getPassword();
-        this.phoneNum = user.getPhoneNum();
-        this.email = user.getEmail();
-        this.role = user.getRole();
+        this.userPw = user.getUserPw();
+        this.hpTelNum = user.getHpTelNum();
+        this.emailAddress = user.getEmailAddress();
+        this.userLevel = user.getUserLevel();
     }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(() -> "ROLE_" + role);
+        return List.of(() -> "ROLE_" + userLevel);
     }
 
     @Override
-    public String getPassword() { return password; }
+    public String getPassword() { return userPw; }
     @Override
     public String getUsername() { return userId; }
     public String getUserName() { return userName; }
-    public String getPhoneNum() { return phoneNum; }
-    public String getEmail() { return email; }
+    public String getHpTelNum() { return hpTelNum; }
+    public String getEmailAddress() { return emailAddress; }
     @Override
     public boolean isAccountNonExpired() { return true; }
     @Override

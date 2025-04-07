@@ -10,43 +10,35 @@ import org.hibernate.annotations.Comment;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "TAGENTACCOUNT")
+@Table(name = "TB_USER")
 public class UserEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "AGENTSEQ")
-    private Long id;
+    @Column(name = "userSeqNo")
+    private Long userSeqNo;
 
-    @Column(name = "AGENTID", unique = true, nullable = false)
-    @Comment("회원 아이디")
+    @Column //(unique = true, nullable = false)
+    @Comment("사용자 ID")
     private String userId;
 
-    @Column(name = "AGENTNAME")
-    @Comment("회원명")
+    @Column
+    @Comment("사용자명")
     private String userName;
 
-    @Column(name = "PASSWD")
-    @Comment("비밀번호")
-    private String password;
+    @Column
+    @Comment("사용자 비밀번호")
+    private String userPw;
 
-    @Column(name = "PASSWD2", columnDefinition = "BLOB")
-    @Comment("암호화 비밀번호")
-    private byte[] password2;
-
-    @Column(name = "CELLPHONE")
+    @Column
     @Comment("핸드폰 번호")
-    private String phoneNum;
+    private String hpTelNum;
 
-    @Column(name = "EMAIL")
+    @Column
     @Comment("이메일")
-    private String email;
+    private String emailAddress;
 
-    @Column(name = "BZ_YN")
-    @Comment("비플스토어 회원 구분") //Y:비플 회원
-    private String userYn;
-
-    @Column(name = "BZLEVEL")
-    @Comment("비플스토어 권한")//100:관리자 200:그 외
-    private String role;
+    @Column
+    @Comment("사용자등급 0:일반사용자 1:관리자")
+    private String userLevel;
 }

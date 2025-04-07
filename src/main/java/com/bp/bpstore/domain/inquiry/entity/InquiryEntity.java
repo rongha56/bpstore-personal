@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "TBUSINESS")
+@Table(name = "TB_INQUIRY")
 public class InquiryEntity {
 
     @Id
@@ -33,7 +33,7 @@ public class InquiryEntity {
     private String reInquiry;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "a_agentid", referencedColumnName = "AGENTID", insertable = false, updatable = false)
+    @JoinColumn(name = "userSeqNo", referencedColumnName = "userSeqNo", insertable = false, updatable = false)
     @Comment("답변자")
     private UserEntity user;
 

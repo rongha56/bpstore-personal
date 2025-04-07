@@ -10,7 +10,7 @@ import org.hibernate.annotations.Comment;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "TMESSAGE")
+@Table(name = "TB_MESSAGE")
 public class EtcInquiryEntity {
 
     @Id
