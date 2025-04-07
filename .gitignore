@@ -35,3 +35,5 @@ out/
 
 ### VS Code ###
 .vscode/
+# Ignore all JAR files in lib folder
+lib/
