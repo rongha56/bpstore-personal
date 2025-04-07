@@ -20,7 +20,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/admin/inquiries")
 @RequiredArgsConstructor
-public class                               AdminInquiryController {
+public class AdminInquiryController {
 
     private final InquiryService inquiryService;
     private final ModelMapper modelMapper;
