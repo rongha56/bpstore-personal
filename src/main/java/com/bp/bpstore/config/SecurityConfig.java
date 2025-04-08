@@ -41,8 +41,8 @@ public class SecurityConfig {
                     return config;
                 }))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/inquiries").permitAll() // "/login" 경로는 인증 없이 허용
-                        .anyRequest().authenticated()) // "/login" 경로는 인증 없이 허용
+                        //.requestMatchers("/login", "/inquiries") // "/login" 경로는 인증 없이 허용
+                        .anyRequest().permitAll()) // "/login" 경로는 인증 없이 허용
                 .addFilterBefore(new JwtAuthenticationFilter(jwtUtil, userDetailService), UsernamePasswordAuthenticationFilter.class)
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .build();

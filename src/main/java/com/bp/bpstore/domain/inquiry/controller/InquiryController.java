@@ -36,6 +36,7 @@ public class InquiryController {
 
         //현재 로그인한 사용자 정보 가져오기
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
 
         inquiryDto.setCreatedById(userDetails.getUsername());
