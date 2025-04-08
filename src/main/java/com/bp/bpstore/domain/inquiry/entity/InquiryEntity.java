@@ -24,11 +24,11 @@ public class InquiryEntity {
     @Comment("비플스토어 문의 ID")
     private Long id;
 
-    @Column(name = "bz_type", nullable = false)
+    @Column(nullable = false)
     @Comment("문의 종류 ID")
     private String inquiryCode;
 
-    @Column(name = "re", nullable = false)
+    @Column(nullable = false)
     @Comment("재문의 여부")
     private String reInquiry;
 
@@ -37,51 +37,51 @@ public class InquiryEntity {
     @Comment("답변자")
     private UserEntity user;
 
-    @Column(name = "a_agentid")
+    @Column
     @Comment("답변자 ID")
     private String adminId;
 
-    @Column(name = "b_num")
+    @Column
     @Comment("사업자 번호")
     private String businessNum;
 
-    @Column(name = "name")
+    @Column
     @Comment("고객명/상호명")
     private String customerName;
 
-    @Column(name = "c_num")
+    @Column
     @Comment("청구계정번호")
     private String billingNum;
 
-    @Column(name = "tel")
+    @Column
     @Comment("전화번호&휴대폰번호")
     private String telNum;
 
-    @Column(name = "zipcode")
+    @Column
     @Comment("우편번호")
     private String zipCode;
 
-    @Column(name = "addr")
+    @Column
     @Comment("주소")
     private String addrCode;
 
-    @Column(name = "detail_addr")
+    @Column
     @Comment("상세주소")
     private String addrCode2;
 
-    @Column(name = "new_addr")
+    @Column
     @Comment("도로명주소")
     private String addrCode3;
 
-    @Column(name = "r_num")
+    @Column
     @Comment("법인번호")
     private String corporateNum;
 
-    @Column(name = "etc", columnDefinition = "TEXT")
+    @Column
     @Comment("기타 문의 내용")
     private String etcContent;
 
-    @Column(name = "a_1")
+    @Column
     @Comment("인입 방식")
     private String leadYn;
 
@@ -89,7 +89,7 @@ public class InquiryEntity {
     @Comment("등록자")
     private String createdBy;
 
-    @Column(name = "agentid", updatable = false)
+    @Column(updatable = false)
     @Comment("등록자 아이디")
     private String createdById;
 
@@ -102,59 +102,59 @@ public class InquiryEntity {
     private String email;
 
     @CreationTimestamp
-    @Column(name = "created_at", updatable = false)
+    @Column(updatable = false)
     @Comment("등록일")
     private LocalDateTime createdAt;
 
-    @Column(name = "updated_at")
+    @Column
     @Comment("수정일")
     private LocalDateTime updatedAt;
 
-    @Column(name = "a_avail_f_yn")
+    @Column
     @Comment("현장실사")
     private String sceneYn;
 
-    @Column(name = "a_2")
+    @Column
     @Comment("건물독점")
     private String building;
 
-    @Column(name = "a_3")
+    @Column
     @Comment("RN유무")
     private String rnYn;
 
-    @Column(name = "a_4")
+    @Column
     @Comment("인입시 한전/타사전주")
     private String electric;
 
-    @Column(name = "a_5")
+    @Column
     @Comment("건물내 가입자")
     private String inHouse;
 
-    @Column(name = "a_etc", columnDefinition = "TEXT")
+    @Column(columnDefinition = "TEXT")
     @Comment("비고")
     private String answerEtc;
 
-    @Column(name = "a_use_yn")
+    @Column
     @Comment("사전조회/LG사용여부")
     private String useYn;
 
-    @Column(name = "a_arpu")
+    @Column
     @Comment("ARPU")
     private String arpu;
 
-    @Column(name = "a_sme")
+    @Column
     @Comment("SME(회선수)")
     private String smeLines;
 
-    @Column(name = "a_phone")
+    @Column
     @Comment("전화(회선수)")
     private String phoneLines;
 
-    @Column(name = "discd")
+    @Column
     @Comment("사용여부")
     private String dataYn;
 
-    @Column(name = "answer_yn")
+    @Column
     @Comment("답변여부")
     private String answerYn;
 }
