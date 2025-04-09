@@ -33,7 +33,7 @@ public class InquiryEntity {
     private String reInquiry;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "userSeqNo", referencedColumnName = "userSeqNo", insertable = false, updatable = false)
+    @JoinColumn(name = "userSeqNo", referencedColumnName = "userSeqNo", insertable = true, updatable = true)
     @Comment("답변자")
     private UserEntity user;
 

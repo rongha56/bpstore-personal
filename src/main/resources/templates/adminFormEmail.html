@@ -15,23 +15,23 @@
             th:text="${T(com.bp.bpstore.common.enums.InquiryType).valueOf('CODE_' + inquiry.inquiryCode).description}"></th>
     </tr>
 
-    <tr th:if="${bz_type == '501'}">
+    <tr th:if="${inquiryCode == '501'}">
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">ARPU</th>
-        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.arpu}"></td>
+        <td style="border:1px solid black; padding:5px;" th:textqq="${inquiry.arpu}"></td>
     </tr>
-    <tr th:if="${bz_type == '501'}">
+    <tr th:if="${inquiryCode == '501'}">
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">오피스넷</th>
         <td style="border:1px solid black; padding:5px;" th:text="${inquiry.smeLines}"></td>
     </tr>
-    <tr th:if="${bz_type == '501'}">
+    <tr th:if="${inquiryCode == '501'}">
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">전화</th>
         <td style="border:1px solid black; padding:5px;" th:text="${inquiry.phoneLines}"></td>
     </tr>
-    <tr th:if="${bz_type == '502'}">
+    <tr th:if="${inquiryCode == '502'}">
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">사용여부</th>
         <td style="border:1px solid black; padding:5px;" th:text="${inquiry.useYn}"></td>
     </tr>
-    <tr th:if="${bz_type == '502'}">
+    <tr th:if="${inquiryCode == '502'}">
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">고객명</th>
         <td style="border:1px solid black; padding:5px;" th:text="${inquiry.customerName}"></td>
     </tr>
