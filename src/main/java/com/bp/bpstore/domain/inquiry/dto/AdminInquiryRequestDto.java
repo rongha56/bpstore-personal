@@ -15,6 +15,8 @@ public class AdminInquiryRequestDto {
 
     private String inquiryCode;
 
+    private String uniqueCode;
+
     private String leadYn;
 
     private String adminId;
