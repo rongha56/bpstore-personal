@@ -22,6 +22,11 @@ public class UserEntity {
     @Comment("사용자 ID")
     private String userId;
 
+    //읽기 전용 관계 매핑용
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "userCompId", referencedColumnName = "deptId", insertable = false, updatable = false)
+    private DepartmentEntity department;
+
     @Column
     @Comment("사용자명")
     private String userName;
@@ -29,6 +34,10 @@ public class UserEntity {
     @Column
     @Comment("사용자 비밀번호")
     private String userPw;
+
+    @Column(name = "userCompId")
+    @Comment("사용자회사ID")
+    private Integer userCompId;
 
     @Column
     @Comment("핸드폰 번호")
@@ -41,4 +50,5 @@ public class UserEntity {
     @Column
     @Comment("사용자등급 0:일반사용자 1:관리자")
     private String userLevel;
+
 }
