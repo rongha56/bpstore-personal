@@ -13,6 +13,8 @@ public class UserRequestDto {
 
     private Long userSeqNo;
 
+    private String userUniqueCode;
+
     private String userId;
 
     private String userName;
