@@ -24,6 +24,8 @@ public class UserResponseDto {
 
     // private String password2;
 
+    private Integer userCompId;
+
     private String hpTelNum;
 
     private String emailAddress;
