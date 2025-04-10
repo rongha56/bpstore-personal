@@ -22,7 +22,8 @@ public class LoninServiceImpl implements LoginService {
 
 
     public UserResponseDto authenticate(UserRequestDto userRequestDto) {
-        UserEntity user = userRepository.findByUserId(userRequestDto.getUserId()).orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        UserEntity user = userRepository.findForLogin(userRequestDto.getUserId(), userRequestDto.getUserUniqueCode())
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
 
         if(!passwordEncoder.matches(user.getUserPw(), passwordEncoder.encode(userRequestDto.getUserPw()))) {
             throw new BadCredentialsException("Invalid password");
