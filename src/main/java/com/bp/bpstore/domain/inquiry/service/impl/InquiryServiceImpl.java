@@ -192,6 +192,9 @@ public class InquiryServiceImpl implements InquiryService {
                 .build();
 
         emailUtil.sendEmail(emailRequestDto);
+
+
+
     }
     /* 기타접수 답변 등록 및 수정 */
     @Transactional

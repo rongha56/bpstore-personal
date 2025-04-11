@@ -28,7 +28,7 @@ public class InquiryEntity {
     @Comment("문의 종류 ID")
     private String inquiryCode;
 
-    @Column(nullable = false)
+    @Column
     @Comment("재문의 여부")
     private String reInquiry;
 
