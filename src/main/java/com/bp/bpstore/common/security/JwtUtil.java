@@ -41,7 +41,16 @@ public class JwtUtil {
 
     /* JWT에서 사용자 ID 추출 */
     public String extractUserId(String token) {
-        return extractClaims(token).getSubject();
+        Claims claims = extractClaims(token);
+
+        String userId = claims.getSubject();
+
+        if(userId == null) {
+            userId = claims.get("userId", String.class);
+        }
+        return userId;
+
+        //return extractClaims(token).getSubject();
     }
 
     /* JWT 만료 여부 확인 */

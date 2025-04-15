@@ -22,18 +22,18 @@ public class UserEntity {
     @Comment("사용자 ID")
     private String userId;
 
-    //읽기 전용 관계 매핑용
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "userCompId", referencedColumnName = "deptId", insertable = false, updatable = false)
-    private DepartmentEntity department;
+    @Column
+    @Comment("사용자 비밀번호")
+    private String userPw;
 
     @Column
     @Comment("사용자명")
     private String userName;
 
-    @Column
-    @Comment("사용자 비밀번호")
-    private String userPw;
+    //읽기 전용 관계 매핑용
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "userCompId", referencedColumnName = "deptId", insertable = false, updatable = false)
+    private DepartmentEntity department;
 
     @Column(name = "userCompId")
     @Comment("사용자회사ID")
