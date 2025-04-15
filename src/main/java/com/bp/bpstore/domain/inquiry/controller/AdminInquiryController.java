@@ -26,8 +26,8 @@ public class AdminInquiryController {
     private final ModelMapper modelMapper;
 
     /* [홈페이지 문의] 전체 문의 목록 */
-    @PostMapping
-    public ResponseEntity<Map<String, Object>> getInquiry(@RequestBody InquiryConditionDto inquiryConditionDto) {
+    @GetMapping
+    public ResponseEntity<Map<String, Object>> getInquiry(@ModelAttribute InquiryConditionDto inquiryConditionDto) {
 
         Pageable pageable = PageRequest.of(
                 inquiryConditionDto.getPage() != null ? inquiryConditionDto.getPage() : 0,
