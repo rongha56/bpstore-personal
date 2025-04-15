@@ -154,7 +154,7 @@ public class InquiryEntity {
     @Comment("사용여부")
     private String dataYn;
 
-    @Column
+    @Column(nullable = false)
     @Comment("답변여부")
-    private String answerYn;
+    private String answerYn = "N";
 }
