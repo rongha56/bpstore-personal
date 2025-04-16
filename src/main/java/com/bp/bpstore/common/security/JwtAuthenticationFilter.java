@@ -30,7 +30,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         String token = request.getHeader("Authorization");
 
-        System.out.println("JWT 토큰 확인: " + token);
+        System.out.println("BP JWT 토큰 확인: " + token);
 
         if(token != null && token.startsWith("Bearer ")) {
             String jwtToken = token.substring(7); // "Bearer " 제거

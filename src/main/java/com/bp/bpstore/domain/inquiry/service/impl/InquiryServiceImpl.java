@@ -145,7 +145,6 @@ public class InquiryServiceImpl implements InquiryService {
     public InquiryResponseDto saveInquiry(AdminInquiryRequestDto dto) {
         InquiryEntity inquiry = inquiryRepo.findById(dto.getId())
                 .orElseThrow(() -> new IllegalArgumentException("해당 ID의 문의가 존재하지 않습니다."));
-        System.out.println("DTO 받은 I22222: " + dto.getId());
         boolean isFirstAnswer = "N".equals(inquiry.getAnswerYn()) || dto.getAnswerYn() == null;
 
         UserEntity admin = userRepo.findByUserId(dto.getAdminId())

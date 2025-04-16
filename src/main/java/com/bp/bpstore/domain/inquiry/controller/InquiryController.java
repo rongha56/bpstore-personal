@@ -50,7 +50,6 @@ public class InquiryController {
     }
 
 
-
     @GetMapping("/list")
     public ResponseEntity<Page<InquiryResponseDto>> getInquiry(@ModelAttribute InquiryConditionDto inquiryConditionDto) {
 
