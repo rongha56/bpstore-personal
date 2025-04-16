@@ -21,7 +21,7 @@ public class EmailUtil {
     private final JavaMailSender javaMailSender;
     private final TemplateEngine templateEngine;
 
-    @Value("bpstore_smtp@gmail.com")
+    @Value("${mail.from}")
     private String from;
 
     @Async
