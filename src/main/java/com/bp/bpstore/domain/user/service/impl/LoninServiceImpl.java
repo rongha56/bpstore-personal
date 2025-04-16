@@ -36,6 +36,10 @@ public class LoninServiceImpl implements LoginService {
                 .userSeqNo(user.getUserSeqNo())
                 .userId(user.getUserId())
                 .userName(user.getUserName())
+                .userCompId(user.getUserCompId())
+                .hpTelNum(user.getHpTelNum())
+                .emailAddress(user.getEmailAddress())
+                .userLevel(user.getUserLevel())
                 .build();
     }
 }
