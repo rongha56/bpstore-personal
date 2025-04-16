@@ -20,10 +20,6 @@ public class UserResponseDto {
 
     private String userName;
 
-    private String userPw;
-
-    // private String password2;
-
     private Integer userCompId;
 
     private String hpTelNum;
