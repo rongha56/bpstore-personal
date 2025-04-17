@@ -31,7 +31,7 @@ public class EtcInquiryEntity {
     @Comment("등록날짜")
     private String createdAt;
 
-    @Column(name = "DISCD")
+    @Column(name = "DISCD", columnDefinition = "CHAR")
     @Comment("데이터 사용여부")
     private String dataYn;
 }
