@@ -13,8 +13,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.ArrayList;
 
-//클라이언트에서 받은 JWT 토근을 검증하여 인증된 사용자인지 확인
-
+//클라이언트에서 받은 JWT 토큰을 검증하여 인증된 사용자인지 확인
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtUtil jwtUtil;
