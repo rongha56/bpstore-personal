@@ -55,6 +55,12 @@ public class InquiryServiceImpl implements InquiryService {
     @Override
     public Page<InquiryResponseDto> getInquiry(Pageable pageable, InquiryConditionDto inquiryConditionDto) {
         Specification<InquiryEntity> spec = (root, query, criteriaBuilder) -> null;
+
+        //dataYn = Y
+        spec = spec.and(
+                (root, query, builder) -> builder.equal(root.get("dataYn"), "Y")
+        );
+
         //본인 문의 글 확인
         if(!StringUtils.isEmpty(inquiryConditionDto.getSearchUserId())) {
             spec = spec.and(
@@ -110,6 +116,12 @@ public class InquiryServiceImpl implements InquiryService {
     @Override
     public Page<AdminEtcInquiryResponseDto> getEtcInquiry(Pageable pageable, InquiryConditionDto inquiryConditionDto) {
         Specification<EtcInquiryEntity> spec = (root, query, criteriaBuilder) -> null;
+
+        //dataYn = 0
+        spec = spec.and(
+                (root, query, builder) -> builder.equal(root.get("dataYn"), "0")
+        );
+
         return etcInquiryRepo.findAll(spec, pageable).map(item -> modelMapper.map(item, AdminEtcInquiryResponseDto.class));
     }
     @Override
@@ -145,7 +157,7 @@ public class InquiryServiceImpl implements InquiryService {
     public InquiryResponseDto saveInquiry(AdminInquiryRequestDto dto) {
         InquiryEntity inquiry = inquiryRepo.findById(dto.getId())
                 .orElseThrow(() -> new IllegalArgumentException("해당 ID의 문의가 존재하지 않습니다."));
-        boolean isFirstAnswer = "N".equals(inquiry.getAnswerYn()) || dto.getAnswerYn() == null;
+        boolean isFirstAnswer = inquiry.getReInquiry() == null;
 
         UserEntity admin = userRepo.findByUserId(dto.getAdminId())
                 .orElseThrow(() -> new RuntimeException("해당 관리자 ID를 찾을 수 없습니다."));
@@ -166,6 +178,7 @@ public class InquiryServiceImpl implements InquiryService {
         inquiry.setPhoneLines(dto.getPhoneLines());
         inquiry.setDataYn(dto.getDataYn());
         inquiry.setAnswerYn("Y"); // 답변 완료
+        inquiry.setReInquiry(isFirstAnswer ? "N" : "Y");
         inquiry.setUpdatedAt(LocalDateTime.now());
 
         inquiryRepo.save(inquiry);
@@ -211,7 +224,6 @@ public class InquiryServiceImpl implements InquiryService {
                         .businessNum(dto.getBusinessNum())
                         .customerName(dto.getCustomerName())
                         .billingNum(dto.getBillingNum())
-                        .answerYn("N")
                         .build();
 
         inquiryRepo.save(inquiry);

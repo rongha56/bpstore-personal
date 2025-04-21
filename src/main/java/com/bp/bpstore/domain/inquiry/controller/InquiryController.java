@@ -44,6 +44,9 @@ public class InquiryController {
         inquiryDto.setPhoneNum(userDetails.getHpTelNum());
         inquiryDto.setEmail(userDetails.getEmailAddress());
 
+        inquiryDto.setDataYn("Y");
+        inquiryDto.setAnswerYn("N");
+
         InquiryResponseDto dto = inquiryService.createInquiry(inquiryDto);
 
         return ResponseEntity.ok(dto);

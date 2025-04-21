@@ -150,11 +150,11 @@ public class InquiryEntity {
     @Comment("전화(회선수)")
     private String phoneLines;
 
-    @Column
+    @Column(nullable = false)
     @Comment("사용여부")
     private String dataYn;
 
     @Column(nullable = false)
     @Comment("답변여부")
-    private String answerYn = "N";
+    private String answerYn;
 }

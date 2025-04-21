@@ -51,6 +51,10 @@ public class InquiryRequestDto {
 
     private String adminId;
 
+    private String dataYn;
+
+    private String answerYn;
+
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
