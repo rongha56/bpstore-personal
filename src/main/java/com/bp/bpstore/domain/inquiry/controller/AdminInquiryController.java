@@ -77,6 +77,7 @@ public class AdminInquiryController {
 
     /* [기타접수] 카테고리 삭제 */
     @PostMapping("/etc/delete")
+
     public ResponseEntity<String> deleteEtcInquiry(@RequestBody AdminEtcInquiryRequestDto adminEtcInquiryRequestDto) {
 
         inquiryService.deleteEtcInquiry(adminEtcInquiryRequestDto);
