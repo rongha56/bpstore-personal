@@ -4,6 +4,7 @@ import com.bp.bpstore.common.security.CustomUserDetails;
 import com.bp.bpstore.domain.inquiry.dto.*;
 import com.bp.bpstore.domain.inquiry.service.InquiryService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -16,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
-
+@Slf4j
 @RestController
 @RequestMapping("/admin/inquiries")
 @RequiredArgsConstructor

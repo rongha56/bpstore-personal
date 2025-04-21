@@ -9,6 +9,7 @@ import com.bp.bpstore.domain.inquiry.service.InquiryService;
 import jakarta.mail.MessagingException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -21,7 +22,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
 
-
+@Slf4j
 @RestController
 @RequiredArgsConstructor
 

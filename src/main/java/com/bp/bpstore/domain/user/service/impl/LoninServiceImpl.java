@@ -7,12 +7,14 @@ import com.bp.bpstore.domain.user.entity.UserEntity;
 import com.bp.bpstore.domain.user.repository.UserRepository;
 import com.bp.bpstore.domain.user.service.LoginService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 /*비밀번호 검증 & JWT 발급*/
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class LoninServiceImpl implements LoginService {
