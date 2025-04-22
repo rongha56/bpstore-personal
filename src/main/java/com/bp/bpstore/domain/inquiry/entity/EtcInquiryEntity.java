@@ -33,5 +33,10 @@ public class EtcInquiryEntity {
 
     @Column(name = "DISCD", columnDefinition = "CHAR")
     @Comment("데이터 사용여부")
+    private String discd;
+
+    @Column(name = "data_yn", columnDefinition = "char(1) default 'N'")
+    @Comment("데이터 사용여부")
     private String dataYn;
+
 }
