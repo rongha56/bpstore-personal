@@ -118,9 +118,14 @@ public class InquiryServiceImpl implements InquiryService {
     public Page<AdminEtcInquiryResponseDto> getEtcInquiry(Pageable pageable, InquiryConditionDto inquiryConditionDto) {
         Specification<EtcInquiryEntity> spec = (root, query, criteriaBuilder) -> null;
 
+        //discd = 0
+        spec = spec.and(
+                (root, query, builder) -> builder.equal(root.get("discd"), "0")
+        );
+
         //dataYn = 0
         spec = spec.and(
-                (root, query, builder) -> builder.equal(root.get("dataYn"), "0")
+                (root, query, builder) -> builder.equal(root.get("dataYn"), "N")
         );
 
         return etcInquiryRepo.findAll(spec, pageable).map(item -> modelMapper.map(item, AdminEtcInquiryResponseDto.class));
@@ -160,6 +165,7 @@ public class InquiryServiceImpl implements InquiryService {
                 .orElseThrow(() -> new IllegalArgumentException("해당 ID의 문의가 존재하지 않습니다."));
         boolean isFirstAnswer = inquiry.getReInquiry() == null;
 
+        //답변자 (관리자) 정보 셋팅
         UserEntity admin = userRepo.findByUserId(dto.getAdminId())
                 .orElseThrow(() -> new RuntimeException("해당 관리자 ID를 찾을 수 없습니다."));
 
@@ -188,6 +194,12 @@ public class InquiryServiceImpl implements InquiryService {
 
         responseDto.setUserDto(modelMapper.map(admin, UserResponseDto.class));
 
+        if(responseDto.getEmail() == null) {
+            UserEntity sender = userRepo.findByHpTelNum(inquiry.getPhoneNum()).orElseThrow(() -> new IllegalArgumentException("해당 유저가 존재하지 않습니다."));
+
+            responseDto.setEmail(sender.getEmailAddress());
+        }
+
         try {
             sendClientNotification(responseDto);
         } catch (MessagingException ignored) {}
@@ -206,8 +218,6 @@ public class InquiryServiceImpl implements InquiryService {
 
         emailUtil.sendEmail(emailRequestDto);
 
-
-
     }
     /* 기타접수 답변 등록 및 수정 */
     @Transactional
@@ -217,14 +227,24 @@ public class InquiryServiceImpl implements InquiryService {
         EtcInquiryEntity etcInquiry= etcInquiryRepo.findById(dto.getId())
                 .orElseThrow(() -> new IllegalArgumentException("해당 ID의 문의가 존재하지 않습니다."));
 
-        // DISCD 값을 1로 업데이트 (변경 감지 자동 반영)
-        etcInquiry.setDataYn("1");
+        // dataYn만 Y로 변경
+        etcInquiry.setDataYn("Y");
+
+        etcInquiryRepo.save(etcInquiry);
 
         InquiryEntity inquiry = InquiryEntity.builder()
                         .inquiryCode(dto.getInquiryCode())
                         .businessNum(dto.getBusinessNum())
                         .customerName(dto.getCustomerName())
                         .billingNum(dto.getBillingNum())
+                        .phoneNum(dto.getSendNo())
+                        .telNum(dto.getTelNum())
+                        .zipCode(dto.getZipCode())
+                        .addrCode(dto.getAddrCode())
+                        .addrCode2(dto.getAddrCode2())
+                        .addrCode3(dto.getAddrCode3())
+                        .corporateNum(dto.getCorporateNum())
+                        .etcContent(dto.getEtcContent())
                         .dataYn("Y")
                         .answerYn("N")
                         .build();
