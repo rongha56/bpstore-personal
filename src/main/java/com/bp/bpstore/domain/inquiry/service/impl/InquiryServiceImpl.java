@@ -71,8 +71,8 @@ public class InquiryServiceImpl implements InquiryService {
         //등록일
         if(!StringUtils.isEmpty(inquiryConditionDto.getSearchAtStart()) && !StringUtils.isEmpty(inquiryConditionDto.getSearchAtEnd())) {
             spec = spec.and((root, query, builder) -> builder.between(root.get("createdAt"),
-                    dateUtil.getStringToLocalDateTime(inquiryConditionDto.getSearchAtStart()+" 00:00:00", "yyyy-MM-dd HH:mm:ss"),
-                    dateUtil.getStringToLocalDateTime(inquiryConditionDto.getSearchAtEnd()+" 23:59:59", "yyyy-MM-dd HH:mm:ss")));
+                    dateUtil.convertKSTStringToUTC(inquiryConditionDto.getSearchAtStart()+" 00:00:00", "yyyy-MM-dd HH:mm:ss"),
+                    dateUtil.convertKSTStringToUTC(inquiryConditionDto.getSearchAtEnd()+" 23:59:59", "yyyy-MM-dd HH:mm:ss")));
         }
         //검색어
         if(!StringUtils.isEmpty(inquiryConditionDto.getSearchValue())) {
@@ -123,7 +123,7 @@ public class InquiryServiceImpl implements InquiryService {
                 (root, query, builder) -> builder.equal(root.get("discd"), "0")
         );
 
-        //dataYn = 0
+        //dataYn = N
         spec = spec.and(
                 (root, query, builder) -> builder.equal(root.get("dataYn"), "N")
         );
@@ -183,7 +183,7 @@ public class InquiryServiceImpl implements InquiryService {
         inquiry.setArpu(dto.getArpu());
         inquiry.setSmeLines(dto.getSmeLines());
         inquiry.setPhoneLines(dto.getPhoneLines());
-        inquiry.setDataYn(dto.getDataYn());
+        inquiry.setDataYn("Y");
         inquiry.setAnswerYn("Y"); // 답변 완료
         inquiry.setReInquiry(isFirstAnswer ? "N" : "Y");
         inquiry.setUpdatedAt(LocalDateTime.now());
@@ -195,14 +195,22 @@ public class InquiryServiceImpl implements InquiryService {
         responseDto.setUserDto(modelMapper.map(admin, UserResponseDto.class));
 
         if(responseDto.getEmail() == null) {
-            UserEntity sender = userRepo.findByHpTelNum(inquiry.getPhoneNum()).orElseThrow(() -> new IllegalArgumentException("해당 유저가 존재하지 않습니다."));
-
-            responseDto.setEmail(sender.getEmailAddress());
+            UserEntity sender = userRepo.findByHpTelNum(inquiry.getPhoneNum()).orElse(null);
+            if(sender != null && sender.getEmailAddress() != null) {
+                responseDto.setEmail(sender.getEmailAddress());
+            } else {
+                log.info("해당 전화번호에 일치하는 유저가 없거나, 이메일이 존재하지 않습니다.");
+            }
         }
-
-        try {
-            sendClientNotification(responseDto);
-        } catch (MessagingException ignored) {}
+        if(responseDto.getEmail() != null) {
+            try {
+                sendClientNotification(responseDto);
+            } catch (MessagingException e) {
+                log.warn("이메일 전송 실패 : {}", e.getMessage());
+            }
+        } else {
+            log.info("해당 유저의 이메일 정보를 찾을 수 없습니다.");
+        }
 
         return responseDto;
     }
