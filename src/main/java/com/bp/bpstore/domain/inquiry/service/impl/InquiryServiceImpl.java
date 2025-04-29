@@ -138,6 +138,7 @@ public class InquiryServiceImpl implements InquiryService {
                 .map(entity -> modelMapper.map(entity, InquiryResponseDto.class))
                 .collect(Collectors.toList());
 
+
         long totalCount = inquiryRepo.countByZipCode(zipCode);
 
         return new InquiryListResponseDto(inquiries, totalCount);
@@ -149,8 +150,7 @@ public class InquiryServiceImpl implements InquiryService {
                 .subject("비플 스토어 문의 답변 요청")
                 .fileName("frontFormEmail")
                 .data(inquiry)
-                //.to("bpstore@070uplus.com")
-                .to("josy0708@naver.com")
+                .to("bpstore@070uplus.com")
                 .build();
 
         emailUtil.sendEmail(emailRequestDto);
