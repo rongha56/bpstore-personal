@@ -43,4 +43,8 @@ public class EtcInquiryEntity {
     @Comment("메시지 타입")
     private Short mesgType;
 
+    @Column(name = "RECVNO", length = 20)
+    @Comment("수신번호")
+    private String recvNo;
+
 }
