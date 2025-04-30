@@ -133,6 +133,9 @@ public class InquiryServiceImpl implements InquiryService {
                 (root, query, builder) -> builder.equal(root.get("mesgType"), 9)
         );
 
+        // recvNo = '010233358248'
+        spec = spec.and((root, query, builder) -> builder.equal(root.get("recvNo"), "010233358248"));
+
         return etcInquiryRepo.findAll(spec, pageable).map(item -> modelMapper.map(item, AdminEtcInquiryResponseDto.class));
     }
     @Override
