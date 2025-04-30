@@ -39,4 +39,8 @@ public class EtcInquiryEntity {
     @Comment("데이터 사용여부")
     private String dataYn;
 
+    @Column(name = "MESGTYPE")
+    @Comment("메시지 타입")
+    private Short mesgType;
+
 }

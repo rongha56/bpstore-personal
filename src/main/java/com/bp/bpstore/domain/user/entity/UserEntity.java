@@ -47,7 +47,7 @@ public class UserEntity {
     @Comment("이메일")
     private String emailAddress;
 
-    @Column
+    @Column(columnDefinition = "CHAR(1)")
     @Comment("사용자등급 0:일반사용자 1:관리자")
     private String userLevel;
 
