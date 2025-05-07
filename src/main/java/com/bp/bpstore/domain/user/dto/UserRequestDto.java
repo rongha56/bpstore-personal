@@ -23,4 +23,6 @@ public class UserRequestDto {
 
     private String hpTelNum;
 
+    private String connDevTy; // 4: BP_PC, 5: BP_모바일
+
 }
