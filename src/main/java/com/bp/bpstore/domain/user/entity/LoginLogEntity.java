@@ -24,7 +24,7 @@ public class LoginLogEntity {
     @Comment("접근일시")
     private String accessDate;
 
-    @Column(length = 1)
+    @Column(columnDefinition = "char(1)")
     @Comment("접근유형(1:일반 2:간편 3:제휴)")
     private String accessTy;
 
@@ -40,7 +40,7 @@ public class LoginLogEntity {
     @Comment("사설 접속 IP")
     private String privateConnIp;
 
-    @Column(length = 1)
+    @Column(columnDefinition = "char(1)")
     @Comment("접속기기유형(1:PC 2:모바일 3:기타 4:BP_PC 5:BP_모바일)")
     private String connDevTy;
 
