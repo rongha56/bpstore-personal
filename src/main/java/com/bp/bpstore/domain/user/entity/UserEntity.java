@@ -39,6 +39,10 @@ public class UserEntity {
     @Comment("사용자회사ID")
     private Integer userCompId;
 
+    @Column(name = "userDeptId")
+    @Comment("사용자조직ID")
+    private Integer userDeptId;
+
     @Column
     @Comment("핸드폰 번호")
     private String hpTelNum;

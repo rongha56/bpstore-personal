@@ -13,6 +13,8 @@ public class InquiryConditionDto {
 
     private String searchUserId;
 
+    private Integer searchUserDeptId;
+
     private String searchAtStart;
 
     private String searchAtEnd;

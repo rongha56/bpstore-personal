@@ -42,7 +42,8 @@
     </tr>
     <tr>
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">답변작성일자</th>
-        <td style="border:1px solid black; padding:5px;" th:text="${#temporals.format(inquiry.updatedAt, 'yyyy-MM-dd HH:mm:ss')}"></td>
+        <td style="border:1px solid black; padding:5px;"
+            th:text="${T(com.bp.bpstore.common.util.DateUtil).convertUTCtoKST(inquiry.updatedAt, 'yyyy-MM-dd HH:mm:ss')}"></td>
     </tr>
 
     <!-- 답변 내용 -->

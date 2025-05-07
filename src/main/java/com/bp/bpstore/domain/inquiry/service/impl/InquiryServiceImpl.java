@@ -64,14 +64,17 @@ public class InquiryServiceImpl implements InquiryService {
 
         //본인 문의 글 확인
         if(!StringUtils.isEmpty(inquiryConditionDto.getSearchUserId())) {
-            spec = spec.and(
-                    (root, query, builder) -> builder.equal(root.get("createdById"), String.valueOf(inquiryConditionDto.getSearchUserId()))
-            );
+            if (!"3".equals(String.valueOf(inquiryConditionDto.getSearchUserDeptId()))) {
+                spec = spec.and(
+                        (root, query, builder) -> builder.equal(root.get("createdById"), String.valueOf(inquiryConditionDto.getSearchUserId()))
+                );
+            }
         }
         //등록일
         if(!StringUtils.isEmpty(inquiryConditionDto.getSearchAtStart()) && !StringUtils.isEmpty(inquiryConditionDto.getSearchAtEnd())) {
             spec = spec.and((root, query, builder) -> builder.between(root.get("createdAt"),
-                    dateUtil.convertKSTStringToUTC(inquiryConditionDto.getSearchAtStart()+" 00:00:00", "yyyy-MM-dd HH:mm:ss"),
+                    dateUtil.
+                            convertKSTStringToUTC(inquiryConditionDto.getSearchAtStart()+" 00:00:00", "yyyy-MM-dd HH:mm:ss"),
                     dateUtil.convertKSTStringToUTC(inquiryConditionDto.getSearchAtEnd()+" 23:59:59", "yyyy-MM-dd HH:mm:ss")));
         }
         //검색어

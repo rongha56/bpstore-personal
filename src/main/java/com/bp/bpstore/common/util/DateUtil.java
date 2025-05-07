@@ -39,4 +39,10 @@ public class DateUtil {
         return zonedDateTimeUTC.toLocalDateTime();
     }
 
+    public static String convertUTCtoKST(LocalDateTime utcDate, String format) {
+        ZonedDateTime utcZdt = utcDate.atZone(ZoneId.of("UTC"));
+        ZonedDateTime kstZdt = utcZdt.withZoneSameInstant(ZoneId.of("Asia/Seoul"));
+        return kstZdt.format(DateTimeFormatter.ofPattern(format));
+    }
+
 }
