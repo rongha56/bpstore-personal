@@ -23,6 +23,8 @@ public class UserRequestDto {
 
     private String hpTelNum;
 
+    private String accessTy; // 1:일반 2:간편(문자인증이후) 3:제휴
+
     private String connDevTy; // 4: BP_PC, 5: BP_모바일
 
 }
