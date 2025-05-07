@@ -12,6 +12,7 @@ public class CustomUserDetails implements UserDetails {
     private final String userId;
     private final String userName;
     private final String userPw;
+    private final Integer userDeptId;
     private final String hpTelNum;
     private final String emailAddress;
     private final String userLevel;
@@ -20,6 +21,7 @@ public class CustomUserDetails implements UserDetails {
         this.userId = user.getUserId();
         this.userName = user.getUserName();
         this.userPw = user.getUserPw();
+        this.userDeptId = user.getUserDeptId();
         this.hpTelNum = user.getHpTelNum();
         this.emailAddress = user.getEmailAddress();
         this.userLevel = user.getUserLevel();
@@ -35,6 +37,7 @@ public class CustomUserDetails implements UserDetails {
     @Override
     public String getUsername() { return userId; }
     public String getUserName() { return userName; }
+    public Integer getUserDeptId() { return userDeptId; }
     public String getHpTelNum() { return hpTelNum; }
     public String getEmailAddress() { return emailAddress; }
     @Override
