@@ -25,8 +25,6 @@ import java.io.IOException;
 @Slf4j
 @RestController
 @RequiredArgsConstructor
-
-
 @RequestMapping("/inquiries")
 public class InquiryController {
 
