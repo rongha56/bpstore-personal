@@ -35,6 +35,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             String jwtToken = token.substring(7); // "Bearer " 제거
 
             try {
+
+                // 토큰 만료 검사
+                if (jwtUtil.isTokenExpired(jwtToken)) {
+                    response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                    response.setContentType("application/json;charset=UTF-8");
+                    response.getWriter().write("{\"message\": \"TOKEN_EXPIRED\"}");
+                    return;
+                }
+
                 String userId = jwtUtil.extractUserId(jwtToken);
                 if(userId != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                     UserDetails userDetails = userDetailService.loadUserByUsername(userId);
@@ -43,7 +52,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     SecurityContextHolder.getContext().setAuthentication(authenticationToken);
                 }
             } catch (Exception e) {
+                // 토큰 자체가 유효하지 않을 때
+                response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                response.setContentType("application/json;charset=UTF-8");
+                response.getWriter().write("{\"message\": \"INVALID_TOKEN\"}");
                 System.out.println("❌ JWT 인증 실패: " + e.getMessage());
+                return;
+
             }
 
         }
