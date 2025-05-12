@@ -32,7 +32,6 @@ public class LoninServiceImpl implements LoginService {
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
 
-
     public UserResponseDto authenticate(UserRequestDto userRequestDto) {
 
         UserEntity user = userRepository.findForLogin(userRequestDto.getUserId(), userRequestDto.getUserUniqueCode())
@@ -78,7 +77,4 @@ public class LoninServiceImpl implements LoginService {
                 .build();
 
     }
-
-
-
 }
