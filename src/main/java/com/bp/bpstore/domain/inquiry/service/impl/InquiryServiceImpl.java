@@ -1,5 +1,6 @@
 package com.bp.bpstore.domain.inquiry.service.impl;
 
+import com.bp.bpstore.common.enums.InquiryType;
 import com.bp.bpstore.common.util.DateUtil;
 import com.bp.bpstore.common.util.EmailUtil;
 import com.bp.bpstore.domain.inquiry.dto.*;
@@ -157,11 +158,13 @@ public class InquiryServiceImpl implements InquiryService {
     /* Email 관련 로직 */
     private void sendAdminNotification(InquiryResponseDto inquiry) throws MessagingException {
 
+        String title = "[비플스토어] " + InquiryType.valueOf("CODE_" + inquiry.getInquiryCode()).getDescription() + " 문의가 등록되었습니다. ("+inquiry.getCreatedBy()+")";
+
         EmailRequestDto emailRequestDto = EmailRequestDto.builder()
-                .subject("비플 스토어 문의 답변 요청")
+                .subject(title)
                 .fileName("frontFormEmail")
                 .data(inquiry)
-                .to("bpstore@070uplus.com")
+                .to("rongha56@070uplus.com")
                 .build();
 
         emailUtil.sendEmail(emailRequestDto);
@@ -228,11 +231,13 @@ public class InquiryServiceImpl implements InquiryService {
     /* Email 관련 로직 */
     private void sendClientNotification(InquiryResponseDto inquiry) throws MessagingException {
 
+        String title = "[비플스토어] 문의주신 " + InquiryType.valueOf("CODE_" + inquiry.getInquiryCode()).getDescription() + " 내역의 답변입니다. (답변작성자 : "+inquiry.getUserDto().getUserName()+")";
+
         EmailRequestDto emailRequestDto = EmailRequestDto.builder()
-                .subject("비플 스토어 문의 답변")
+                .subject(title)
                 .fileName("adminFormEmail")
                 .data(inquiry)
-                .to(inquiry.getEmail())
+                .to("rongha56@070uplus.com")
                 .build();
 
         emailUtil.sendEmail(emailRequestDto);
