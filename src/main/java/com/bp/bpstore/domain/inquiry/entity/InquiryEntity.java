@@ -150,6 +150,10 @@ public class InquiryEntity {
     @Comment("전화(회선수)")
     private String phoneLines;
 
+    @Column
+    @Comment("WEB/APP 구분")
+    private String accessType;
+
     @Column(nullable = false)
     @Comment("사용여부")
     private String dataYn;
