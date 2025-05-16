@@ -158,7 +158,7 @@ public class InquiryServiceImpl implements InquiryService {
     /* Email 관련 로직 */
     private void sendAdminNotification(InquiryResponseDto inquiry) throws MessagingException {
 
-        String title = "[비플스토어] " + InquiryType.valueOf("CODE_" + inquiry.getInquiryCode()).getDescription() + " 문의가 등록되었습니다. ("+inquiry.getCreatedBy()+")";
+        String title = "[비플스토어/" + inquiry.getAccessType() + "] " + InquiryType.valueOf("CODE_" + inquiry.getInquiryCode()).getDescription() + " 문의가 등록되었습니다. ("+inquiry.getCreatedBy()+")";
 
         EmailRequestDto emailRequestDto = EmailRequestDto.builder()
                 .subject(title)
