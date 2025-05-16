@@ -14,10 +14,11 @@
         <th colspan="2" style="background:lightgray; border:1px solid black; padding:10px; font-size:18px; text-align:center;"
             th:text="${T(com.bp.bpstore.common.enums.InquiryType).valueOf('CODE_' + inquiry.inquiryCode).description}"></th>
     </tr>
+    <!-- 문의 내역 -->
     <tr>
         <th colspan="2" style="background:lightgray; border:1px solid black; padding:5px; font-size:12px; text-align:center;">문의내역</th>
     </tr>
-
+    <!-- 501 -->
     <tr th:if="${inquiry.inquiryCode == '501'}">
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">사업자번호</th>
         <td style="border:1px solid black; padding:5px;" th:text="${inquiry.businessNum}"></td>
@@ -30,7 +31,7 @@
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">청구계정번호</th>
         <td style="border:1px solid black; padding:5px;" th:text="${inquiry.billingNum}"></td>
     </tr>
-
+    <!-- 502 -->
     <tr th:if="${inquiry.inquiryCode == '502'}">
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">사업자번호</th>
         <td style="border:1px solid black; padding:5px;" th:text="${inquiry.businessNum}"></td>
@@ -39,13 +40,48 @@
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">전화번호</th>
         <td style="border:1px solid black; padding:5px;" th:text="${inquiry.telNum}"></td>
     </tr>
-
+    <!-- 503 -->
+    <tr th:if="${inquiry.inquiryCode == '503'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">우편번호</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.zipCode}"></td>
+    </tr>
+    <tr th:if="${inquiry.inquiryCode == '503'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">주소</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.addrCode}"></td>
+    </tr>
+    <tr th:if="${inquiry.inquiryCode == '503'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">상세주소</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.addrCode2}"></td>
+    </tr>
+    <!-- 504 -->
+    <tr th:if="${inquiry.inquiryCode == '504'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">사업자번호</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.businessNum}"></td>
+    </tr>
+    <tr th:if="${inquiry.inquiryCode == '504'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">법인번호</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.corporateNum}"></td>
+    </tr>
+    <tr th:if="${inquiry.inquiryCode == '504'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">상호명</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.customerName}"></td>
+    </tr>
+    <tr th:if="${inquiry.inquiryCode == '504'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">휴대폰번호</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.telNum}"></td>
+    </tr>
+    <!-- 505 -->
+    <tr th:if="${inquiry.inquiryCode == '505'}">
+        <th style="border:1px solid black; padding:5px; background:#f2f2f2;">내용</th>
+        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.etcContent}"></td>
+    </tr>
+    <!-- 문의자 정보 -->
     <tr>
         <th colspan="2" style="background:lightgray; border:1px solid black; padding:5px; font-size:12px; text-align:center;">문의자 정보</th>
     </tr>
     <tr>
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">문의자</th>
-        <td style="border:1px solid black; padding:5px;" th:text="${inquiry.createdBy} + '(' + ${inquiry.createdById} + ')' "></td>
+        <td style="border:1px solid black; padding:5px;" th:text="|${inquiry.createdBy} (${inquiry.createdById})|"></td>
     </tr>
     <tr>
         <th style="border:1px solid black; padding:5px; background:#f2f2f2;">문의자 번호</th>
