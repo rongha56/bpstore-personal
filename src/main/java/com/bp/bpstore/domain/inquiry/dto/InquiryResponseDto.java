@@ -82,6 +82,8 @@ public class InquiryResponseDto {
 
     private String dataYn;
 
+    private String accessType;
+
     private String answerYn;
 
     private UserResponseDto userDto;

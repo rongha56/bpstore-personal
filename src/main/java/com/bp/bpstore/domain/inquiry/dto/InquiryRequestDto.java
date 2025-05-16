@@ -55,6 +55,8 @@ public class InquiryRequestDto {
 
     private String answerYn;
 
+    private String accessType;
+
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
