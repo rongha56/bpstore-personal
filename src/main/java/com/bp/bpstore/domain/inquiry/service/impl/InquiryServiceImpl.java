@@ -164,7 +164,7 @@ public class InquiryServiceImpl implements InquiryService {
                 .subject(title)
                 .fileName("frontFormEmail")
                 .data(inquiry)
-                .to("rongha56@070uplus.com")
+                .to("bpstore@070uplus.com")
                 .build();
 
         emailUtil.sendEmail(emailRequestDto);
@@ -237,7 +237,7 @@ public class InquiryServiceImpl implements InquiryService {
                 .subject(title)
                 .fileName("adminFormEmail")
                 .data(inquiry)
-                .to("rongha56@070uplus.com")
+                .to(inquiry.getEmail())
                 .build();
 
         emailUtil.sendEmail(emailRequestDto);
