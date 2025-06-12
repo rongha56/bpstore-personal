@@ -12,8 +12,8 @@ public interface UserRepository extends JpaRepository<UserEntity, Long>, JpaSpec
 
     Optional<UserEntity> findByUserId(String userId);
 
-    @Query("select u from UserEntity u join u.department d where u.userId = :userId and d.uniqueCode = :uniqueCode")
-    Optional<UserEntity> findForLogin(String userId, String uniqueCode);
+    @Query("select u from UserEntity u join u.department d where u.userId = :userId")
+    Optional<UserEntity> findForLogin(String userId);
 
     Optional<UserEntity> findByHpTelNum(String hpTelNum);
 }
